@@ -1,5 +1,16 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.8.1 (ASTRAL X làm trang chủ chính & Tối ưu giao diện điện thoại)
+
+### 1. Trang chủ chính mới (ASTRAL X)
+- Đưa giao diện **ASTRAL X — Không gian hỗ trợ học tập** thành trang chủ chính (`index.html`), tích hợp sẵn **Lab Vật Lý**, **Tài liệu**, **Profile**, **Projects**, **Chatbot AI Vật lý**, và lối vào nhanh **Đồ thị 2D** / **Hình học 3D**.
+- Xóa tệp trùng lặp `vatlyandhome.html` giúp gói cài đặt APK gọn nhẹ hơn.
+
+### 2. Tối ưu hiển thị & thao tác trên điện thoại
+- **Chế độ màn hình ngang (Landscape)**: Chuyển thanh menu sang thanh điều hướng dưới gọn nhẹ (`52px`), thu gọn topbar (`50px`), ẩn dòng quote tránh đè lên mục `Contact`, căn chỉnh lại tiêu đề và 4 nút hành động (`Vào Mục Tiêu`, `Vào Lab`, `Vào mô phỏng 3D`, `Vào đồ thị 2D`) vừa vặn màn hình và hỗ trợ vùng an toàn tai thỏ (`safe-area-inset`).
+- **Chế độ màn hình dọc (Portrait)**: Bố trí 4 nút hành động thành lưới **2×2** đều nhau (cao `46px`), dễ bấm bằng một tay.
+- **Độ tương phản**: Bổ sung nền mờ bán trong suốt cho các nút viền (`btn.ghost`) để chữ luôn rõ nét trên hiệu ứng hạt nền.
+
 ## Phiên bản v1.0.8 (Lab Vật Lý, Phương trình đường thẳng/Conic & Nhật ký AI)
 
 ### 1. Phân hệ Khảo sát Đồ thị 2D (`dothi2d.html`)

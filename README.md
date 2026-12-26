@@ -55,7 +55,7 @@
 Truy cập trang [Releases Mới Nhất](../../releases/latest) để tải về gói cài đặt phù hợp với thiết bị của bạn:
 
 ### 🤖 Cho điện thoại Android (`.apk`)
-1. Tải về file `MathAILab-v1.0.8.apk`.
+1. Tải về file `MathAILab-v1.0.8.1.apk`.
 2. Mở file APK trên điện thoại và chọn **Cài đặt**.
 3. *(Nếu có cảnh báo bảo mật: Bật tùy chọn **Cho phép cài đặt ứng dụng từ nguồn không xác định**).*
 
@@ -111,10 +111,9 @@ File APK Release sẽ được tạo tại: `android/app/build/outputs/apk/relea
 ```
 mathailab-mobile/
 ├── www/                         # Mã nguồn giao diện Web App & Thuật toán lõi
-│   ├── index.html               # Trang chủ menu ứng dụng & kiểm tra update
+│   ├── index.html               # Trang chủ chính ASTRAL X, Lab Vật Lý & Tài liệu
 │   ├── dothi2d.html             # Phân hệ Khảo sát Đồ thị 2D & Bất phương trình
 │   ├── ungdunghinhhoc3d.html    # Phân hệ Hình học Không gian 3D & AI Chatbot
-│   ├── vatlyandhome.html        # Phân hệ Lab Vật Lý, Tài liệu & AI (ASTRAL X)
 │   ├── settings.js              # Hệ thống cài đặt giao diện & đồ họa toàn diện
 │   ├── config.example.js        # File cấu hình mẫu
 │   └── config.js                # File cấu hình chứa API Key (bảo mật, không push git)
