@@ -1,5 +1,17 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9 (Phóng to/thu nhỏ màn hình & Cập nhật trực tiếp trong app)
+
+### 1. Tùy chỉnh phóng to / thu nhỏ màn hình (`app-shell.js`)
+- Bổ sung nút **Cài đặt ⚙️** ngay trên thanh trên cùng của trang chủ **ASTRAL X**.
+- Thêm thanh trượt **Phóng to / Thu nhỏ màn hình (`75%` – `130%`)** cùng 4 mức nhanh (`Nhỏ 85%`, `Vừa 100%`, `Lớn 112%`, `Rất lớn 125%`), áp dụng tức thì và tự động lưu lại.
+- Đồng bộ tùy chỉnh **Tỷ lệ giao diện 2D/3D** và **Độ phân giải đồ họa 2D/3D** với phân hệ Đồ thị 2D & Hình học 3D.
+
+### 2. Cập nhật trực tiếp trong ứng dụng (In-App APK Updater)
+- Bổ sung plugin native Android **`AppUpdaterPlugin.java`** đọc trực tiếp phiên bản cài đặt thật từ hệ thống, tải file `.apk` mới nhất từ GitHub Releases ngay trong app kèm **thanh tiến trình `%` & dung lượng `MB` thời gian thực**.
+- Tự động kiểm tra và mở màn hình cấp quyền *"Cho phép cài đặt từ nguồn không xác định"* (Android 8+) nếu chưa bật, sau đó tự động kích hoạt trình cài đặt Android mà **không cần chuyển sang trình duyệt GitHub**.
+- Tự động kiểm tra bản mới ngầm khi mở app và hiển thị chấm đỏ thông báo ngay trên nút ⚙️.
+
 ## Phiên bản v1.0.8.1 (ASTRAL X làm trang chủ chính & Tối ưu giao diện điện thoại)
 
 ### 1. Trang chủ chính mới (ASTRAL X)
