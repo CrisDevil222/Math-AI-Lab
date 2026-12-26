@@ -1,5 +1,22 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.8 (Lab Vật Lý, Phương trình đường thẳng/Conic & Nhật ký AI)
+
+### 1. Phân hệ Khảo sát Đồ thị 2D (`dothi2d.html`)
+- **Vẽ đường thẳng theo phương trình**: Hỗ trợ nhập phương trình tổng quát, tham số và tự động phân tích vectơ chỉ phương / pháp tuyến.
+- **Vẽ đường cong & Conic**: Hỗ trợ nhận diện và vẽ các đường cong, conic (đường tròn, elip, hypebol, parabol) cùng quản lý hoàn tác (Undo) đồng bộ.
+- **Tích hợp Nhật ký AI (Google Sheet)**: Hỗ trợ gửi và xóa nhật ký tương tác AI qua `AI_LOG_SHEET_URL` trong `config.js`.
+
+### 2. Phân hệ Hình học Không gian 3D (`ungdunghinhhoc3d.html`)
+- **Đổi tên tệp chuẩn hóa**: Cập nhật từ `ungdunghinhoc3d.html` sang `ungdunghinhhoc3d.html` và đồng bộ toàn bộ liên kết điều hướng.
+- **Vẽ đường thẳng 3D theo phương trình**: Hỗ trợ phân tích cú pháp, hiển thị phương trình tham số/chính tắc, bật/tắt vectơ chỉ phương và tùy chỉnh độ dài đường thẳng.
+- **Cải thiện Chatbot 3D**: Bổ sung `renderChatMath` hiển thị công thức toán học trực quan ngay trong khung chat.
+- **Tích hợp Nhật ký AI (Google Sheet)**: Đồng bộ cơ chế lưu và xóa nhật ký AI giống phân hệ 2D.
+
+### 3. Không gian Học tập & Lab Vật Lý (`vatlyandhome.html`)
+- **Tích hợp trang ASTRAL X từ menu chính**: Giữ nguyên `index.html` làm menu chính của ứng dụng di động (giữ nút Cài đặt & Kiểm tra cập nhật GitHub), đồng thời bổ sung thẻ mở nhanh **Lab Vật Lý & Tài Liệu**.
+- Bao gồm mô phỏng thí nghiệm Vật lý tương tác, kho tài liệu học tập và trợ lý AI Vật lý (`GROQ_KEY_CHAT_VATLY`).
+
 ## Phiên bản v1.0.7.1 (Bản vá lỗi AI Chatbot & Tối ưu giao diện Mobile)
 
 ### 1. Khắc phục sự cố AI Chatbot & AI Dựng hình 3D

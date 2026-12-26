@@ -12,7 +12,7 @@
 
 ## ✨ Tính năng nổi bật
 
-### 1. 🧊 Hình học Không gian 3D Tương tác (`ungdunghinhoc3d.html`)
+### 1. 🧊 Hình học Không gian 3D Tương tác (`ungdunghinhhoc3d.html`)
 - **Dựng hình đa dạng & chuyên sâu**: Dựng khối đa diện (chóp, lăng trụ, lập phương), khối tròn xoay (nón, trụ, nón cụt, chóp cụt đều, mặt cầu và **Khối cầu đặc 3D** đổ bóng không gian bắt ánh sáng chân thực).
 - **Bộ dựng điểm đặc biệt của tam giác**: Tự động tính và dựng **Tâm đường tròn nội tiếp** (kèm đường phân giác), **Tâm đường tròn ngoại tiếp** (kèm trung trực và góc vuông $90^\circ$), trọng tâm và trực tâm trong không gian 3 chiều.
 - **Tương tác 3D mượt mà**: Xoay tự do $360^\circ$, thu phóng, lia camera, di chuyển đỉnh động (khối cầu và các đường ràng buộc tự động bám theo), đo góc, tính khoảng cách và diện tích/thể tích.
@@ -55,7 +55,7 @@
 Truy cập trang [Releases Mới Nhất](../../releases/latest) để tải về gói cài đặt phù hợp với thiết bị của bạn:
 
 ### 🤖 Cho điện thoại Android (`.apk`)
-1. Tải về file `MathAILab-v1.0.7.1.apk`.
+1. Tải về file `MathAILab-v1.0.8.apk`.
 2. Mở file APK trên điện thoại và chọn **Cài đặt**.
 3. *(Nếu có cảnh báo bảo mật: Bật tùy chọn **Cho phép cài đặt ứng dụng từ nguồn không xác định**).*
 
@@ -86,11 +86,12 @@ cp www/config.example.js www/config.js
 Điền API Key của bạn từ [Groq Console](https://console.groq.com/keys) vào `www/config.js`:
 ```javascript
 window.APP_CONFIG = {
-    GROQ_API_KEY: "gsk_your_api_key_here",
     GROQ_KEY_DRAW_2D: "gsk_your_draw_key_here",
     GROQ_KEY_CHAT_2D: "gsk_your_chat_key_here",
     GROQ_KEY_DRAW_3D: "gsk_your_draw_3d_key_here",
-    GROQ_KEY_CHAT_3D: "gsk_your_chat_3d_key_here"
+    GROQ_KEY_CHAT_3D: "gsk_your_chat_3d_key_here",
+    GROQ_KEY_CHAT_VATLY: "gsk_your_physics_chat_key_here",
+    AI_LOG_SHEET_URL: "https://script.google.com/macros/s/your_deployment_id/exec"
 };
 ```
 *(File `config.js` đã được `.gitignore` bảo vệ, đảm bảo an toàn tuyệt đối không bị lộ lên Git).*
@@ -112,7 +113,8 @@ mathailab-mobile/
 ├── www/                         # Mã nguồn giao diện Web App & Thuật toán lõi
 │   ├── index.html               # Trang chủ menu ứng dụng & kiểm tra update
 │   ├── dothi2d.html             # Phân hệ Khảo sát Đồ thị 2D & Bất phương trình
-│   ├── ungdunghinhoc3d.html     # Phân hệ Hình học Không gian 3D & AI Chatbot
+│   ├── ungdunghinhhoc3d.html    # Phân hệ Hình học Không gian 3D & AI Chatbot
+│   ├── vatlyandhome.html        # Phân hệ Lab Vật Lý, Tài liệu & AI (ASTRAL X)
 │   ├── settings.js              # Hệ thống cài đặt giao diện & đồ họa toàn diện
 │   ├── config.example.js        # File cấu hình mẫu
 │   └── config.js                # File cấu hình chứa API Key (bảo mật, không push git)

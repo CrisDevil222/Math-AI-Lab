@@ -65,7 +65,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <span class="font-extrabold text-base tracking-wide text-white block leading-tight">MATH AI LAB</span>
-                    <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-300">v1.0.7.1</span>
+                    <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-300">v1.0.8</span>
                 </div>
                 <span class="text-[11px] text-cyan-400 font-semibold tracking-wider uppercase">Nền Tảng Toán Trực Quan</span>
             </div>
@@ -107,11 +107,11 @@
             Chọn không gian bạn muốn làm việc để bắt đầu vẽ bằng ngôn ngữ tự nhiên AI, đo góc, xoay góc nhìn hoặc khảo sát cực trị hàm số.
         </p>
 
-        <!-- Thẻ điều hướng 2 chế độ -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl text-left">
+        <!-- Thẻ điều hướng 3 chế độ -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl text-left">
             
             <!-- Card 1: Hình Học 3D -->
-            <a href="ungdunghinhoc3d.html" class="glass-card rounded-3xl p-7 flex flex-col justify-between group relative overflow-hidden border border-slate-700/60 hover:border-cyan-500/50">
+            <a href="ungdunghinhhoc3d.html" class="glass-card rounded-3xl p-7 flex flex-col justify-between group relative overflow-hidden border border-slate-700/60 hover:border-cyan-500/50">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all"></div>
                 
                 <div>
@@ -164,6 +164,33 @@
                 </div>
             </a>
 
+            <!-- Card 3: Vật Lý Lab & Không Gian Học Tập (ASTRAL X) -->
+            <a href="vatlyandhome.html" class="glass-card rounded-3xl p-7 flex flex-col justify-between group relative overflow-hidden border border-slate-700/60 hover:border-emerald-500/50">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
+
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+
+                    <div class="flex items-center gap-2 mb-2">
+                        <h2 class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Lab Vật Lý & Tài Liệu</h2>
+                        <i class="fa-solid fa-arrow-right text-xs text-slate-500 group-hover:text-emerald-300 group-hover:translate-x-1 transition-all"></i>
+                    </div>
+
+                    <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                        Không gian học tập ASTRAL X tích hợp mô phỏng thí nghiệm Vật lý tương tác, kho tài liệu và trợ lý AI hỏi đáp Vật lý thời gian thực.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 font-mono">Physics Lab</span>
+                    <span class="font-semibold text-emerald-400 flex items-center gap-1.5 group-hover:underline">
+                        Mở Ứng Dụng <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </span>
+                </div>
+            </a>
+
         </div>
 
     </main>
@@ -171,7 +198,7 @@
     <!-- Footer -->
     <footer class="w-full px-6 py-6 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 border-t border-slate-800/50">
         <div>
-            <span>© 2026 Math Visual AI Lab. Phiên bản <span class="text-cyan-400 font-mono font-bold">v1.0.7.1</span>.</span>
+            <span>© 2026 Math Visual AI Lab. Phiên bản <span class="text-cyan-400 font-mono font-bold">v1.0.8</span>.</span>
         </div>
         <div class="flex items-center gap-4">
             <span class="hover:text-slate-400 transition-colors">HTML5 Canvas</span>
@@ -192,7 +219,7 @@
                     </div>
                     <div>
                         <h3 class="text-sm font-bold text-white leading-tight">Cập Nhật Ứng Dụng</h3>
-                        <span id="updateModalSubtitle" class="text-[11px] text-cyan-400 font-mono">Phiên bản hiện tại: v1.0.7.1</span>
+                        <span id="updateModalSubtitle" class="text-[11px] text-cyan-400 font-mono">Phiên bản hiện tại: v1.0.8</span>
                     </div>
                 </div>
                 <button onclick="closeUpdateModal()" class="text-slate-500 hover:text-slate-300 transition-colors p-1">
@@ -215,7 +242,7 @@
     </div>
 
     <script>
-        const CURRENT_APP_VERSION = "v1.0.7.1";
+        const CURRENT_APP_VERSION = "v1.0.8";
         const GITHUB_REPO = "CrisDevil222/Math-AI-Lab";
 
         function compareSemVer(v1, v2) {

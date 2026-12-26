@@ -12,6 +12,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Three.js & OrbitControls -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <!-- Line2: nét vẽ có độ dày thật -->
@@ -196,18 +199,10 @@
     <style>
         /* Tùy chỉnh kích thước khung chat chatbot */
         #formulaChatPanel {
-            width: 520px !important;
-            max-width: calc(100vw - 24px) !important;
-            max-height: calc(100dvh - 120px) !important;
-        }
-        @media (max-width: 640px), (max-height: 640px) {
-            #formulaChatPanel {
-                left: 12px !important;
-                right: 12px !important;
-                width: auto !important;
-                top: 4.75rem !important;
-                max-height: calc(100dvh - 90px) !important;
-            }
+            width: 560px !important;
+            max-width: calc(100vw - 40px) !important;
+            height: 480px !important;
+            max-height: calc(100dvh - 300px) !important;
         }
         #formulaChatPanel h2 {
             font-size: 17px !important;
@@ -760,7 +755,7 @@ body.paper-mode .marker-name-label { z-index: 15 !important; padding: 0 4px !imp
             <div>
                 <div class="flex items-center gap-2">
                     <h1 class="font-bold text-base text-slate-100 tracking-wide leading-tight">Vẽ Hình Học 3D</h1>
-                    <span class="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30">v1.0.7.1</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30">v1.0.4</span>
                 </div>
                 <p class="text-xs text-cyan-400 font-medium">Hỗ Trợ Đường Tròn, Vector & Giao Diện Tương Tác</p>
             </div>
@@ -1098,6 +1093,42 @@ body.paper-mode .marker-name-label { z-index: 15 !important; padding: 0 4px !imp
                             <div class="text-center text-[11px] text-slate-500 py-1">Chưa có mặt phẳng nào.</div>
                         </div>
                     </div>
+
+                    <!-- Đường thẳng theo phương trình -->
+                    <div id="eqline-panel" class="p-2.5 rounded-xl bg-emerald-500/5 border border-emerald-500/30 mt-2">
+                        <div class="mb-1">
+                            <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5"><i class="fa-solid fa-minus"></i> Đường thẳng theo phương trình</span>
+                        </div>
+                        <p class="sb-hint mb-2">
+                            <b class="text-slate-300">Tham số:</b> <span class="font-mono">x = 1 + 2t; y = -1 + t; z = 3 - t</span><br>
+                            <b class="text-slate-300">Tổng quát</b> (giao 2 mặt phẳng): <span class="font-mono">x + y + z = 3; x - y = 0</span><br>
+                            <b class="text-slate-300">Chính tắc:</b> <span class="font-mono">(x-1)/2 = (y+1)/1 = (z-3)/(-1)</span><br>
+                            Ngăn cách các phương trình bằng dấu <b class="text-slate-300">;</b> (hoặc xuống dòng).
+                        </p>
+                        <div class="flex items-center gap-1.5 mb-1.5">
+                            <input id="eqline-input" type="text" autocomplete="off" spellcheck="false" placeholder="VD: x = 1 + 2t; y = -1 + t; z = 3 - t" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-600 text-xs text-slate-100 font-mono focus:outline-none focus:border-emerald-400">
+                            <button onclick="drawEquationLine()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-500/60 text-[11px] font-semibold text-emerald-100 whitespace-nowrap"><i class="fa-solid fa-pen-ruler"></i> Vẽ</button>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mb-2">
+                            <button onclick="setEqLineExample('x = 1 + 2t; y = -1 + t; z = 3 - t')" class="px-1.5 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300">Tham số</button>
+                            <button onclick="setEqLineExample('x + y + z - 3 = 0; x - y = 0')" class="px-1.5 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300">Tổng quát</button>
+                            <button onclick="setEqLineExample('(x-1)/2 = (y+1)/1 = (z-3)/(-1)')" class="px-1.5 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300">Chính tắc</button>
+                        </div>
+                        <div class="flex items-center gap-1.5 mb-2">
+                            <span class="text-[11px] text-slate-400 w-12 shrink-0">Màu</span>
+                            <input id="eqline-color" type="color" value="#34d399" class="w-5 h-5 shrink-0 rounded cursor-pointer bg-transparent border border-slate-600 p-0">
+                            <span class="text-[11px] text-slate-400 ml-1 shrink-0">Dài</span>
+                            <input id="eqline-length" type="range" min="2" max="40" value="10" oninput="setEqLineLength(+this.value)" class="flex-1 min-w-0 accent-emerald-400">
+                            <span id="eqline-length-val" class="text-[11px] font-mono text-emerald-300 w-6 text-right">10</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 mb-2">
+                            <button id="btnEqLineDir" onclick="toggleEqLineDirs()" class="sb-toggle bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700"><i class="fa-solid fa-arrow-right-long"></i> <span>Vectơ chỉ phương</span></button>
+                            <button onclick="clearAllEqLines()" class="sb-toggle bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-300"><i class="fa-solid fa-eraser"></i> <span>Xóa tất cả</span></button>
+                        </div>
+                        <div id="eqline-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                            <div class="text-center text-[11px] text-slate-500 py-1">Chưa có đường thẳng nào.</div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- ============ TAB: DANH SÁCH ============ -->
@@ -1204,6 +1235,7 @@ body.paper-mode .marker-name-label { z-index: 15 !important; padding: 0 4px !imp
             <button type="button" onclick="downloadAiLog()" title="Tải nhật ký các câu AI làm chưa tốt (file .txt)" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 text-xs px-3 py-2 rounded-xl transition-all flex items-center justify-center gap-1">
                 <i class="fa-solid fa-file-arrow-down"></i><span id="aiLogCount" class="text-[10px] text-amber-300 font-bold"></span>
             </button>
+            <button type="button" onclick="clearAiLog()" title="Xóa nhật ký AI" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-rose-300 text-xs px-3 py-2 rounded-xl"><i class="fa-solid fa-trash-can"></i></button>
             <button id="btnSubmitAI" onclick="sendAiCommand()"
                     class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap">
                 <i class="fa-solid fa-robot"></i>
@@ -4776,12 +4808,24 @@ async function constructParallelLine() {
                 .replace(/\\angle/g, '∠');
         }
 
+        // Hiện công thức của AI như trong sách (KaTeX); không tải được thì đổi sang ký hiệu thường
+        function renderChatMath(el, text) {
+            if (!window.renderMathInElement) { el.textContent = formatMathSymbols(text); return; }
+            el.textContent = String(text).replace(/\*\*(.*?)\*\*/g, '$1').replace(/^#{1,6}\s*/gm, '');
+            renderMathInElement(el, { throwOnError: false, delimiters: [
+                { left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true },
+                { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }
+            ] });
+        }
+
         function appendFormulaMessage(text, role) {
             const container = document.getElementById('formulaChatMessages');
             const row = document.createElement('div');
             const bubble = document.createElement('div');
             bubble.style.whiteSpace = 'pre-wrap';
-            bubble.textContent = text;
+            if (role === 'user') bubble.textContent = text;
+            else renderChatMath(bubble, text);
+            bubble.style.overflowX = 'auto';
 
             const avatar = document.createElement('div');
             avatar.className = 'w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0';
@@ -4861,13 +4905,8 @@ ${sceneInfo}
 
 QUY TẮC BẮT BUỘC:
 1. TRẢ LỜI NGẮN GỌN, DỄ HIỂU: Đi thẳng vào kết quả và công thức, tối đa 4-6 dòng. Tránh giải thích dài dòng.
-2. TUYỆT ĐỐI KHÔNG DÙNG MÃ LATEX: Không dùng "\\(", "\\)", "\\vec{}", "\\cdot", "^{2}".
-3. DÙNG KÝ HIỆU BÌNH THƯỜNG:
-   - Số mũ viết thẳng: AB², BC², a³, r²...
-   - Phép nhân viết: . hoặc ·
-   - Căn viết: √
-   - Vector viết: vecto AB hoặc AB→
-   - Dấu suy ra viết: =>
+2. MỌI công thức viết bằng LaTeX đặt giữa $...$; công thức chính đặt riêng một dòng giữa $$...$$.
+3. Phân số dùng \\dfrac{}{}, căn dùng \\sqrt{}, vector dùng \\vec{}, giá trị tuyệt đối dùng \\left| \\right|. Không viết phân số bằng dấu /.
 4. TUYỆT ĐỐI KHÔNG DÙNG MARKDOWN (không dùng **, *, #, - gạch đầu dòng).`;
 
             try {
@@ -4875,10 +4914,9 @@ QUY TẮC BẮT BUỘC:
                 const data = await callGroqWithRetry(GROQ_API_KEY_CHAT, messages, { jsonMode: false, temperature: 0.2 });
                 
                 let replyText = data.choices[0].message.content;
-                replyText = formatMathSymbols(replyText);
 
                 formulaChatHistory.push({ role: "assistant", content: replyText });
-                loadingBubble.textContent = replyText;
+                renderChatMath(loadingBubble, replyText);
                 saveChatHistory();
             } catch (err) {
                 console.error(err);
@@ -4919,6 +4957,30 @@ QUY TẮC BẮT BUỘC:
             } catch (e) {}
         }
 
+        // Gửi nhật ký lên Google Sheet (link đặt trong config.js: AI_LOG_SHEET_URL)
+        let aiSheetBusy = false;
+        async function sendAiLogToSheet() {
+            const url = window.APP_CONFIG && window.APP_CONFIG.AI_LOG_SHEET_URL;
+            if (!url || aiSheetBusy) return;
+            aiSheetBusy = true;
+            try {
+                let it;
+                while ((it = readAiLog().find(x => !x.sent))) {
+                    // no-cors: không đọc được phản hồi, chỉ biết là đã gửi đi (mất mạng thì báo lỗi và gửi lại sau)
+                    await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
+                        body: JSON.stringify({ app: AI_LOG_TITLE, time: it.time, reason: it.reason, prompt: it.prompt, reply: it.reply }) });
+                    const arr = readAiLog();
+                    const same = arr.find(x => !x.sent && x.time === it.time && x.prompt === it.prompt);
+                    if (!same) break;
+                    same.sent = true;
+                    localStorage.setItem(AI_LOG_KEY, JSON.stringify(arr));
+                }
+            } catch (e) { console.warn('Chưa gửi được nhật ký lên Sheet:', e); }
+            aiSheetBusy = false;
+        }
+        window.addEventListener('load', sendAiLogToSheet);
+        window.addEventListener('online', sendAiLogToSheet);
+
         function logAiIssue(reason, prompt, reply) {
             try {
                 const arr = readAiLog();
@@ -4931,6 +4993,7 @@ QUY TẮC BẮT BUỘC:
                 while (arr.length > AI_LOG_MAX) arr.shift();
                 localStorage.setItem(AI_LOG_KEY, JSON.stringify(arr));
                 updateAiLogBadge();
+                sendAiLogToSheet();
             } catch (e) { console.error(e); }
         }
 
@@ -4948,6 +5011,14 @@ QUY TẮC BẮT BUỘC:
                 lastAiAction.undoLogged = true;
                 logAiIssue('Người dùng hoàn tác ngay sau khi AI vẽ', lastAiAction.prompt, lastAiAction.reply);
             }
+        }
+
+        async function clearAiLog() {
+            if (readAiLog().length === 0) { aiLogNotify('Nhật ký đang trống.'); return; }
+            if (!await appConfirm('Xóa toàn bộ nhật ký AI?')) return;
+            try { localStorage.removeItem(AI_LOG_KEY); } catch (e) {}
+            updateAiLogBadge();
+            aiLogNotify('Đã xóa nhật ký AI.');
         }
 
         async function downloadAiLog() {
@@ -7840,6 +7911,380 @@ window.getEqPlanesText=function(){
         '('+p.name+'): '+p.eq+', pháp vectơ n = ('+p.n.map(f).join('; ')+')'+(p.visible?'':' [đang ẩn]')
     ).join(' | ')+'.';
 };
+})();
+</script>
+<script>
+// =========================================================================
+// ĐƯỜNG THẲNG THEO PHƯƠNG TRÌNH (hệ Oxyz: z là trục đứng)
+//  - Tham số : x = x0 + at; y = y0 + bt; z = z0 + ct
+//  - Tổng quát: hai phương trình mặt phẳng (giao tuyến), VD: x + y + z = 3; x - y = 0
+//  - Chính tắc: (x-x0)/a = (y-y0)/b = (z-z0)/c
+// Ánh xạ Oxyz -> Three.js: (x, y, z) -> (x, z, -y)
+// =========================================================================
+const eqLinesData = [];
+let eqLineIdSeq = 1;
+let eqLineShowDirs = false;
+const EQ_LINE_PALETTE = ['#34d399', '#f97316', '#e879f9', '#facc15', '#22d3ee', '#f87171'];
+
+// Đọc biểu thức bậc nhất theo x, y, z, t -> {x, y, z, t, k}
+function eqLinParse(src) {
+    const s = src;
+    let i = 0;
+    const zero = () => ({ x: 0, y: 0, z: 0, t: 0, k: 0 });
+    const isConst = f => Math.abs(f.x) + Math.abs(f.y) + Math.abs(f.z) + Math.abs(f.t) < 1e-12;
+    const add = (a, b, sg) => { const r = zero(); for (const key in r) r[key] = a[key] + sg * b[key]; return r; };
+    const scale = (a, c) => { const r = zero(); for (const key in r) r[key] = a[key] * c; return r; };
+    const mul = (a, b) => {
+        if (isConst(a)) return scale(b, a.k);
+        if (isConst(b)) return scale(a, b.k);
+        throw new Error('Phương trình phải bậc nhất (không được nhân các ẩn với nhau).');
+    };
+    const numRe = /\d+(?:\.\d+)?|\.\d+/y;
+    function atom() {
+        const c = s[i];
+        if (c === '(') {
+            i++;
+            const r = expr();
+            if (s[i] !== ')') throw new Error('Thiếu dấu ngoặc đóng ")".');
+            i++;
+            return r;
+        }
+        if (c === 'x' || c === 'y' || c === 'z' || c === 't') {
+            i++;
+            const r = zero(); r[c] = 1; return r;
+        }
+        numRe.lastIndex = i;
+        const m = numRe.exec(s);
+        if (m) { i = numRe.lastIndex; const r = zero(); r.k = parseFloat(m[0]); return r; }
+        throw new Error('Không đọc được phần "' + s.slice(i) + '". Chỉ dùng x, y, z, t, số, + - * / và ngoặc.');
+    }
+    function unary() {
+        if (s[i] === '-') { i++; return scale(unary(), -1); }
+        if (s[i] === '+') { i++; return unary(); }
+        return atom();
+    }
+    function term() {
+        let r = unary();
+        while (i < s.length) {
+            const c = s[i];
+            if (c === '*') { i++; r = mul(r, unary()); }
+            else if (c === '/') {
+                i++;
+                const d = unary();
+                if (!isConst(d)) throw new Error('Chỉ được chia cho một số (không chia cho ẩn).');
+                if (Math.abs(d.k) < 1e-12) throw new Error('Mẫu số bằng 0. Hãy nhập dạng tổng quát (VD: x = 1; y - 2 = z) thay cho dạng chính tắc.');
+                r = scale(r, 1 / d.k);
+            }
+            else if (/[0-9.xyzt(]/.test(c)) r = mul(r, unary()); // nhân ngầm: 2t, 3(x-1)
+            else break;
+        }
+        return r;
+    }
+    function expr() {
+        let r = term();
+        while (i < s.length && (s[i] === '+' || s[i] === '-')) {
+            const sg = s[i++] === '-' ? -1 : 1;
+            r = add(r, term(), sg);
+        }
+        return r;
+    }
+    if (!s) throw new Error('Một vế của phương trình đang trống.');
+    const res = expr();
+    if (i < s.length) throw new Error('Không đọc được phần "' + s.slice(i) + '".');
+    return res;
+}
+
+function eqGcdInt(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
+
+// Trả về { p: [x0,y0,z0], u: [a,b,c] } (hệ Oxyz)
+function parseLineEquation(text) {
+    let t = String(text || '').toLowerCase()
+        .replace(/[−–—]/g, '-').replace(/×/g, '*').replace(/÷/g, '/')
+        .replace(/[{}\[\]]/g, ' ')
+        .replace(/\r?\n/g, ';')
+        .replace(/(\d),(\d)/g, '$1.$2');
+    t = t.replace(/^[^=;:]*:/, '');          // bỏ tên đường thẳng ở đầu (VD "d:")
+    t = t.replace(/,/g, ';');
+    const segs = t.split(';').map(s => s.replace(/\s+/g, '')).filter(Boolean);
+    if (!segs.length) throw new Error('Bạn chưa nhập phương trình.');
+
+    // ---- Dạng tham số ----
+    if (segs.some(s => s.includes('t'))) {
+        const comp = {};
+        segs.forEach(s => {
+            const p = s.split('=');
+            if (p.length !== 2 || !/^[xyz]$/.test(p[0])) {
+                throw new Error('Dạng tham số cần 3 phương trình x = …, y = …, z = … theo t (VD: x = 1 + 2t; y = 3; z = -t).');
+            }
+            if (comp[p[0]]) throw new Error('Ẩn ' + p[0] + ' bị nhập 2 lần.');
+            const f = eqLinParse(p[1]);
+            if (Math.abs(f.x) + Math.abs(f.y) + Math.abs(f.z) > 1e-12) {
+                throw new Error('Vế phải của ' + p[0] + ' chỉ được chứa t và số.');
+            }
+            comp[p[0]] = f;
+        });
+        ['x', 'y', 'z'].forEach(v => {
+            if (!comp[v]) throw new Error('Thiếu phương trình của ' + v + '. Nếu tọa độ đó không đổi, hãy viết VD z = 3.');
+        });
+        const p = [comp.x.k, comp.y.k, comp.z.k];
+        const u = [comp.x.t, comp.y.t, comp.z.t];
+        if (Math.hypot(u[0], u[1], u[2]) < 1e-12) {
+            throw new Error('Cả x, y, z đều không phụ thuộc t nên đây chỉ là một điểm, không phải đường thẳng.');
+        }
+        return { p, u };
+    }
+
+    // ---- Dạng tổng quát (2 phương trình) hoặc chính tắc (a = b = c) ----
+    const eqs = [];
+    segs.forEach(s => {
+        const parts = s.split('=');
+        if (parts.length < 2) throw new Error('Phương trình "' + s + '" thiếu dấu "=".');
+        for (let j = 0; j + 1 < parts.length; j++) {
+            const L = eqLinParse(parts[j]), R = eqLinParse(parts[j + 1]);
+            const n = [L.x - R.x, L.y - R.y, L.z - R.z];
+            const d = L.k - R.k;
+            if (Math.hypot(n[0], n[1], n[2]) < 1e-12) {
+                throw new Error('Phương trình "' + parts[j] + ' = ' + parts[j + 1] + '" không chứa ẩn x, y, z nào.');
+            }
+            eqs.push({ n, d });
+        }
+    });
+    if (eqs.length !== 2) {
+        throw new Error('Cần nhập: 3 phương trình tham số theo t, hoặc 2 phương trình mặt phẳng (dạng tổng quát), hoặc dạng chính tắc (x-x0)/a = (y-y0)/b = (z-z0)/c.');
+    }
+    const [n1, n2] = [eqs[0].n, eqs[1].n];
+    const d1 = eqs[0].d, d2 = eqs[1].d;
+    let u = [
+        n1[1] * n2[2] - n1[2] * n2[1],
+        n1[2] * n2[0] - n1[0] * n2[2],
+        n1[0] * n2[1] - n1[1] * n2[0]
+    ];
+    const un = Math.hypot(u[0], u[1], u[2]);
+    if (un < 1e-9 * Math.hypot(n1[0], n1[1], n1[2]) * Math.hypot(n2[0], n2[1], n2[2])) {
+        throw new Error('Hai mặt phẳng song song hoặc trùng nhau nên không tạo thành một đường thẳng.');
+    }
+    // một điểm thuộc cả 2 mặt phẳng: cho tọa độ ứng với thành phần |u| lớn nhất bằng 0
+    let k = 0;
+    if (Math.abs(u[1]) > Math.abs(u[k])) k = 1;
+    if (Math.abs(u[2]) > Math.abs(u[k])) k = 2;
+    const i = (k + 1) % 3, j = (k + 2) % 3;
+    const det = n1[i] * n2[j] - n1[j] * n2[i];
+    const p = [0, 0, 0];
+    p[i] = (-d1 * n2[j] + n1[j] * d2) / det;
+    p[j] = (-n1[i] * d2 + d1 * n2[i]) / det;
+    p[k] = 0;
+    return eqLineTidy({ p, u });
+}
+
+// Mẫu số nhỏ nhất (<= 12) để biểu diễn n dưới dạng phân số, 99 nếu không có
+function eqDen(n) {
+    for (let q = 1; q <= 12; q++) if (Math.abs(n * q - Math.round(n * q)) < 1e-9) return q;
+    return 99;
+}
+
+// Đưa vectơ chỉ phương về số nguyên tối giản (thành phần khác 0 đầu tiên dương)
+// và chọn điểm M có tọa độ "đẹp" nhất trên đường thẳng
+function eqLineTidy(r) {
+    let u = r.u.slice(), p = r.p.slice();
+    for (let q = 1; q <= 24; q++) {
+        if (u.every(v => Math.abs(v * q - Math.round(v * q)) < 1e-9)) {
+            let w = u.map(v => Math.round(v * q));
+            const g = eqGcdInt(eqGcdInt(w[0], w[1]), w[2]) || 1;
+            w = w.map(v => v / g);
+            const first = w.find(v => v !== 0);
+            if (first < 0) w = w.map(v => -v);
+            u = w;
+            break;
+        }
+    }
+    let best = null;
+    for (let d = 1; d <= 12; d++) {
+        for (let m = -24; m <= 24; m++) {
+            const s = m / d;
+            const c = p.map((v, i) => v + s * u[i]);
+            const score = [Math.max(...c.map(eqDen)), c.reduce((a, v) => a + Math.abs(v), 0)];
+            if (!best || score[0] < best.score[0] - 1e-12 ||
+                (score[0] === best.score[0] && score[1] < best.score[1] - 1e-9)) best = { c, score };
+        }
+    }
+    if (best && best.score[0] < 99) p = best.c.map(v => Math.abs(v) < 1e-9 ? 0 : v);
+    return { p, u };
+}
+
+// Hiển thị số: ưu tiên phân số đơn giản
+function eqLineNum(n) {
+    if (Math.abs(n) < 1e-9) return '0';
+    for (let q = 1; q <= 12; q++) {
+        const p = n * q;
+        if (Math.abs(p - Math.round(p)) < 1e-9) return q === 1 ? String(Math.round(p)) : Math.round(p) + '/' + q;
+    }
+    return eqFmt(n);
+}
+
+function eqLineCoordText(v, p0, a) {
+    let out = '';
+    if (Math.abs(p0) > 1e-9) out = eqLineNum(p0);
+    if (Math.abs(a) > 1e-9) {
+        const mag = Math.abs(a);
+        let coef = Math.abs(mag - 1) < 1e-9 ? '' : eqLineNum(mag);
+        if (coef.includes('/')) coef = '(' + coef + ')';
+        const body = coef + 't';
+        if (!out) out = (a < 0 ? '-' : '') + body;
+        else out += (a < 0 ? ' - ' : ' + ') + body;
+    }
+    return v + ' = ' + (out || '0');
+}
+
+function eqLineText(ln) {
+    return eqLineCoordText('x', ln.p[0], ln.u[0]) + ';  ' +
+           eqLineCoordText('y', ln.p[1], ln.u[1]) + ';  ' +
+           eqLineCoordText('z', ln.p[2], ln.u[2]);
+}
+
+function eqLineInfo(ln) {
+    return 'u = (' + ln.u.map(eqLineNum).join('; ') + ')  ·  qua M(' + ln.p.map(eqLineNum).join('; ') + ')';
+}
+
+function buildEqLineObjects(ln) {
+    const P3 = new THREE.Vector3(ln.p[0], ln.p[2], -ln.p[1]);
+    const D = new THREE.Vector3(ln.u[0], ln.u[2], -ln.u[1]).normalize();
+    const R = eqPlaneReference();
+    const foot = P3.clone().add(D.clone().multiplyScalar(R.clone().sub(P3).dot(D)));
+    const L = ln.length;
+    const a = foot.clone().sub(D.clone().multiplyScalar(L));
+    const b = foot.clone().add(D.clone().multiplyScalar(L));
+    const hex = new THREE.Color(ln.color).getHex();
+
+    const line = makeThickLine([a, b], hex, 3);
+    line.renderOrder = 3;
+    line.frustumCulled = false;
+
+    const arrow = new THREE.ArrowHelper(D, foot, Math.min(3, Math.max(1.5, L * 0.35)), hex, 0.5, 0.25);
+    arrow.visible = eqLineShowDirs;
+
+    const group = new THREE.Group();
+    group.add(line); group.add(arrow);
+    group.userData.isEqLine = true;
+    return { group, line, arrow };
+}
+
+function disposeEqLineObjects(ln) {
+    if (!ln.group) return;
+    scene.remove(ln.group);
+    disposeLine(ln.line);
+    ln.arrow.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+    ln.group = null;
+}
+
+function rebuildEqLine(ln) {
+    const wasVisible = ln.group ? ln.group.visible : true;
+    disposeEqLineObjects(ln);
+    Object.assign(ln, buildEqLineObjects(ln));
+    ln.group.visible = wasVisible;
+    scene.add(ln.group);
+}
+
+function drawEquationLine() {
+    const inp = document.getElementById('eqline-input');
+    let r;
+    try { r = parseLineEquation(inp.value); }
+    catch (e) { eqNotify(e.message); return; }
+
+    const ln = {
+        id: eqLineIdSeq++,
+        p: r.p, u: r.u,
+        color: document.getElementById('eqline-color').value || '#34d399',
+        length: +document.getElementById('eqline-length').value
+    };
+    rebuildEqLine(ln);
+    eqLinesData.push(ln);
+    document.getElementById('eqline-color').value = EQ_LINE_PALETTE[eqLinesData.length % EQ_LINE_PALETTE.length];
+    renderEqLineList();
+}
+
+function setEqLineExample(txt) {
+    const inp = document.getElementById('eqline-input');
+    inp.value = txt; inp.focus();
+}
+
+function renderEqLineList() {
+    const box = document.getElementById('eqline-list');
+    if (!box) return;
+    if (!eqLinesData.length) {
+        box.innerHTML = '<div class="text-center text-[11px] text-slate-500 py-1.5">Chưa có đường thẳng nào.</div>';
+        return;
+    }
+    box.innerHTML = '';
+    eqLinesData.forEach(ln => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 p-1.5 rounded-xl bg-slate-800/50 border border-slate-700/40 text-xs';
+        row.innerHTML = `
+            <input type="color" value="${ln.color}" title="Đổi màu" class="w-6 h-6 shrink-0 rounded cursor-pointer bg-transparent border border-slate-600 p-0">
+            <div class="flex-1 min-w-0">
+                <div class="font-semibold text-slate-200 font-mono break-words"></div>
+                <div class="text-[10px] text-slate-400 font-mono break-words"></div>
+            </div>
+            <button data-act="vis" title="Ẩn / hiện" class="text-slate-500 hover:text-emerald-300 p-1 transition-colors"><i class="fa-solid fa-eye"></i></button>
+            <button data-act="del" title="Xóa đường thẳng" class="text-slate-500 hover:text-rose-400 p-1 transition-colors"><i class="fa-solid fa-xmark"></i></button>`;
+        row.children[1].children[0].textContent = '(d' + ln.id + '): ' + eqLineText(ln);
+        row.children[1].children[1].textContent = eqLineInfo(ln);
+        row.querySelector('input').addEventListener('input', e => {
+            ln.color = e.target.value;
+            ln.line.material.color.set(ln.color);
+            if (ln.arrow.setColor) ln.arrow.setColor(new THREE.Color(ln.color));
+        });
+        row.querySelector('[data-act="vis"]').addEventListener('click', e => {
+            ln.group.visible = !ln.group.visible;
+            e.currentTarget.innerHTML = ln.group.visible ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
+        });
+        row.querySelector('[data-act="del"]').addEventListener('click', () => {
+            disposeEqLineObjects(ln);
+            eqLinesData.splice(eqLinesData.indexOf(ln), 1);
+            renderEqLineList();
+        });
+        box.appendChild(row);
+    });
+}
+
+function setEqLineLength(v) {
+    document.getElementById('eqline-length-val').textContent = v;
+    eqLinesData.forEach(ln => { ln.length = v; rebuildEqLine(ln); });
+}
+
+function toggleEqLineDirs() {
+    eqLineShowDirs = !eqLineShowDirs;
+    eqLinesData.forEach(ln => { ln.arrow.visible = eqLineShowDirs; });
+    const btn = document.getElementById('btnEqLineDir');
+    if (btn) {
+        btn.classList.toggle('bg-emerald-500/25', eqLineShowDirs);
+        btn.classList.toggle('border-emerald-500/60', eqLineShowDirs);
+        btn.classList.toggle('text-emerald-100', eqLineShowDirs);
+    }
+}
+
+function clearAllEqLines() {
+    eqLinesData.forEach(disposeEqLineObjects);
+    eqLinesData.length = 0;
+    renderEqLineList();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const inp = document.getElementById('eqline-input');
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); drawEquationLine(); } });
+});
+
+// Cho AI đọc được các đường thẳng đang hiện trên màn hình
+(function () {
+    const orig = window.getEqPlanesText;
+    window.getEqPlanesText = function () {
+        const base = typeof orig === 'function' ? orig() : '';
+        if (!eqLinesData.length) return base;
+        const txt = '- Các đường thẳng nhập bằng phương trình (hệ Oxyz, z là chiều cao): ' + eqLinesData.map(ln =>
+            '(d' + ln.id + '): ' + eqLineText(ln).replace(/;\s+/g, ', ') + ', vectơ chỉ phương u = (' + ln.u.map(eqLineNum).join('; ') + ')' +
+            (ln.group && !ln.group.visible ? ' [đang ẩn]' : '')
+        ).join(' | ') + '.';
+        return [base, txt].filter(Boolean).join('\n');
+    };
 })();
 </script>
 </body>
