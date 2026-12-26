@@ -1,5 +1,21 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.1 (Đồng bộ cài đặt & Tinh chỉnh tỉ lệ tai thỏ)
+
+### 1. Đồng bộ toàn bộ 2 bảng cài đặt (`app-shell.js` & `settings.js`)
+- Cả trang chủ **ASTRAL X** và phân hệ **Đồ thị 2D** đều dùng chung 100% các tùy chọn (cùng key `mathailab_app_settings`):
+  - **Phóng to / Thu nhỏ trang chủ (`75%` – `130%`)**
+  - **Độ phân giải đồ họa 2D/3D** (Thấp / Chuẩn / Cao / Cực nét)
+  - **Kích cỡ giao diện 2D/3D** (Nhỏ gọn / Vừa vặn / To rõ)
+  - **Chất lượng xuất ảnh PNG** (HD 720p / Full HD 1080p / 2K / 4K)
+  - **Chế độ Camera 3D** (Camera Tự Do / Tự Động Căn Giữa)
+  - **Khôi phục mặc định**
+- Nút **Cập nhật trong ứng dụng** tích hợp sẵn ngay trong bảng cài đặt trang chủ.
+
+### 2. Tinh chỉnh tỉ lệ cho điện thoại tai thỏ (Landscape)
+- Chuyển bảng cài đặt sang **bố cục 2 cột gọn gàng** trên màn hình ngang để hiển thị trọn vẹn tất cả tùy chọn và mục cập nhật, không bị cắt mép dưới.
+- Tối ưu khoảng đệm an toàn (`env(safe-area-inset-*)`) cho cả 2 bảng cài đặt để không bị che khuất bởi tai thỏ / nốt ruồi hoặc thanh cử chỉ.
+
 ## Phiên bản v1.0.9 (Phóng to/thu nhỏ màn hình & Cập nhật trực tiếp trong app)
 
 ### 1. Tùy chỉnh phóng to / thu nhỏ màn hình (`app-shell.js`)

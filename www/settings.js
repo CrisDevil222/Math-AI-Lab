@@ -9,7 +9,8 @@ const DEFAULT_SETTINGS = {
     resolution: 'high',     // 'low' (0.8x), 'medium' (1.0x), 'high' (1.8x), 'ultra' (native)
     uiScale: 'compact',     // 'compact' (1700), 'standard' (1450), 'large' (1150)
     exportQuality: 'fhd',   // 'hd' (1.0x), 'fhd' (1.8x), '4k' (2.8x)
-    cameraMode: 'free'      // 'free' (Camera Tự Do - không tự lia cam), 'focus' (Tự động căn giữa hình)
+    cameraMode: 'free',     // 'free' (Camera Tự Do - không tự lia cam), 'focus' (Tự động căn giữa hình)
+    homeZoom: 100           // 75 - 130 (%) phóng to/thu nhỏ trang chủ ASTRAL X
 };
 
 function getAppSettings() {
@@ -126,10 +127,10 @@ function openSettingsModal() {
     modal = document.createElement('div');
     modal.id = 'globalSettingsModal';
     modal.className = 'fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-4 select-none';
-    modal.style.cssText = 'background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);';
+    modal.style.cssText = 'background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:max(10px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));';
 
     modal.innerHTML = `
-        <div class="glass-panel w-full max-w-xl rounded-2xl border border-slate-700/80 shadow-2xl p-5 sm:p-6 flex flex-col gap-4 text-slate-100 max-h-[92vh] overflow-y-auto">
+        <div class="glass-panel w-full max-w-2xl rounded-2xl border border-slate-700/80 shadow-2xl p-4 sm:p-5 flex flex-col gap-3 text-slate-100 max-h-[92dvh] overflow-y-auto">
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -144,6 +145,23 @@ function openSettingsModal() {
                 <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 text-lg leading-none transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+            </div>
+
+            <!-- Mục 0: Phóng to / Thu nhỏ màn hình (Trang chủ) -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass-plus text-sky-400"></i> Phóng To / Thu Nhỏ Trang Chủ</span>
+                    <span id="cfgHomeZoomLabel" class="text-[11px] font-mono text-sky-300 font-bold">${cur.homeZoom || 100}%</span>
+                </label>
+                <input type="range" id="cfgHomeZoomRange" min="75" max="130" step="5" value="${cur.homeZoom || 100}"
+                       oninput="selectCfgOption('homeZoom', this.value)"
+                       class="w-full accent-sky-400 cursor-pointer">
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" data-cfg-zoom="85" onclick="selectCfgOption('homeZoom', 85)" class="cfg-btn py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 text-[11px] font-semibold">Nhỏ 85%</button>
+                    <button type="button" data-cfg-zoom="100" onclick="selectCfgOption('homeZoom', 100)" class="cfg-btn py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 text-[11px] font-semibold">Vừa 100%</button>
+                    <button type="button" data-cfg-zoom="112" onclick="selectCfgOption('homeZoom', 112)" class="cfg-btn py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 text-[11px] font-semibold">Lớn 112%</button>
+                    <button type="button" data-cfg-zoom="125" onclick="selectCfgOption('homeZoom', 125)" class="cfg-btn py-1.5 rounded-lg border border-slate-700 bg-slate-800/50 text-[11px] font-semibold">Rất lớn</button>
+                </div>
             </div>
 
             <!-- Mục 1: Độ phân giải đồ họa -->
@@ -291,11 +309,23 @@ function selectCfgOption(type, val) {
     else if (type === 'scale') modal._tempSettings.uiScale = val;
     else if (type === 'exp') modal._tempSettings.exportQuality = val;
     else if (type === 'cam') modal._tempSettings.cameraMode = val;
+    else if (type === 'homeZoom') modal._tempSettings.homeZoom = Math.max(75, Math.min(130, parseInt(val, 10) || 100));
 
     highlightSelectedOptions(modal._tempSettings);
 }
 
 function highlightSelectedOptions(s) {
+    const z = Math.max(75, Math.min(130, parseInt(s.homeZoom, 10) || 100));
+    const zr = document.getElementById('cfgHomeZoomRange');
+    const zl = document.getElementById('cfgHomeZoomLabel');
+    if (zr) zr.value = String(z);
+    if (zl) zl.textContent = z + '%';
+    document.querySelectorAll('[data-cfg-zoom]').forEach(el => {
+        const sel = parseInt(el.dataset.cfgZoom, 10) === z;
+        el.classList.toggle('border-sky-400', sel);
+        el.classList.toggle('bg-sky-500/20', sel);
+        el.classList.toggle('text-sky-200', sel);
+    });
     document.querySelectorAll('[data-cfg-res]').forEach(el => {
         const sel = el.dataset.cfgRes === s.resolution;
         el.classList.toggle('border-cyan-400', sel);

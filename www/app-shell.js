@@ -1,10 +1,11 @@
 /* =========================================================================
- * MATH AI LAB / ASTRAL X — App Shell (UI Zoom + Settings + In-App Updater)
+ * MATH AI LAB / ASTRAL X — App Shell (Unified Settings + In-App Updater)
+ * Đồng bộ 100% key localStorage 'mathailab_app_settings' với www/settings.js
  * ========================================================================= */
 (() => {
   const SETTINGS_KEY = 'mathailab_app_settings';
   const GITHUB_REPO = 'CrisDevil222/Math-AI-Lab';
-  const FALLBACK_VERSION = '1.0.9';
+  const FALLBACK_VERSION = '1.0.9.1';
 
   const DEFAULT_SETTINGS = {
     resolution: 'high',   // 'low' | 'medium' | 'high' | 'ultra'
@@ -94,37 +95,49 @@
       .ml-gear-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
       .ml-update-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:1.5px solid var(--bg);display:none}
       .ml-gear-btn.has-update .ml-update-dot{display:block}
-      .ml-modal-backdrop{position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}
+      .ml-modal-backdrop{position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
       .ml-modal-backdrop[hidden]{display:none}
-      .ml-modal{width:min(460px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:18px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:14px;font-family:inherit}
-      .ml-mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
-      .ml-mhead h3{margin:0;font-size:1.02rem;font-weight:600}
-      .ml-mhead .ml-ver{font-size:.75rem;color:var(--muted);font-family:monospace}
-      .ml-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:1.25rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-      .ml-sec{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
-      .ml-sec-title{display:flex;align-items:center;justify-content:space-between;font-size:.86rem;font-weight:600}
-      .ml-sec-sub{font-size:.76rem;color:var(--muted)}
-      .ml-range{width:100%;accent-color:var(--fg);height:28px;touch-action:manipulation}
+      .ml-modal{width:min(540px,100%);max-height:calc(100dvh - max(20px,env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)));overflow-y:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;font-family:inherit}
+      .ml-mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+      .ml-mhead h3{margin:0;font-size:.98rem;font-weight:600}
+      .ml-mhead .ml-ver{font-size:.72rem;color:var(--muted);font-family:monospace}
+      .ml-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:1.25rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+      .ml-grid{display:flex;flex-direction:column;gap:9px}
+      .ml-sec{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+      .ml-sec-title{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:600;gap:8px}
+      .ml-sec-sub{font-size:.72rem;color:var(--muted);line-height:1.35}
+      .ml-range{width:100%;accent-color:var(--fg);height:24px;touch-action:manipulation}
       .ml-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-      .ml-pill{min-height:36px;padding:4px 6px;border-radius:9px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);font-size:.76rem;font-weight:500;cursor:pointer;touch-action:manipulation}
-      .ml-pill.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
       .ml-pills-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-      .ml-update-box{display:flex;flex-direction:column;gap:8px}
-      .ml-update-notes{max-height:150px;overflow-y:auto;padding:8px 10px;border-radius:9px;border:1px solid var(--line);font-size:.76rem;line-height:1.45;color:var(--muted);background:color-mix(in srgb,var(--bg) 70%,transparent)}
-      .ml-note-h2{font-weight:700;color:var(--fg);margin:4px 0}
-      .ml-note-h3{font-weight:600;color:var(--fg);margin:6px 0 2px}
+      .ml-pills-2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+      .ml-pill{min-height:34px;padding:4px 6px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);font-size:.74rem;font-weight:500;cursor:pointer;touch-action:manipulation;line-height:1.2}
+      .ml-pill.active{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+      .ml-update-notes{max-height:120px;overflow-y:auto;padding:7px 9px;border-radius:8px;border:1px solid var(--line);font-size:.73rem;line-height:1.4;color:var(--muted);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+      .ml-note-h2{font-weight:700;color:var(--fg);margin:3px 0}
+      .ml-note-h3{font-weight:600;color:var(--fg);margin:5px 0 2px}
       .ml-note-li{margin:2px 0}
-      .ml-progress-wrap{width:100%;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+      .ml-progress-wrap{width:100%;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
       .ml-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#06b6d4,#3b82f6);transition:width .18s ease}
-      .ml-update-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-      .ml-ubtn{flex:1 1 auto;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line-strong);background:var(--fg);color:var(--bg);font-size:.84rem;font-weight:600;cursor:pointer;touch-action:manipulation;text-align:center}
+      .ml-update-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .ml-ubtn{flex:1 1 auto;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line-strong);background:var(--fg);color:var(--bg);font-size:.78rem;font-weight:600;cursor:pointer;touch-action:manipulation;text-align:center}
       .ml-ubtn.ghost{background:transparent;color:var(--fg)}
       .ml-ubtn:disabled{opacity:.55;cursor:default}
-      .ml-link{font-size:.74rem;color:var(--muted);text-decoration:underline;cursor:pointer;margin-left:auto}
+      .ml-mfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+      .ml-reset{background:transparent;border:0;color:var(--muted);font-size:.76rem;cursor:pointer;padding:4px 6px;text-decoration:underline}
+      .ml-reset:hover{color:var(--fg)}
+      .ml-link{font-size:.72rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+      /* Landscape phone (tai thỏ): bố cục 2 cột gọn gàng để thấy trọn modal */
       @media (max-height:560px) and (orientation:landscape){
-        .ml-modal{padding:12px 14px;gap:10px}
-        .ml-sec{padding:9px 10px;gap:6px}
-        .ml-update-notes{max-height:95px}
+        .ml-modal{width:min(820px,100%);padding:10px 14px;gap:8px;border-radius:14px}
+        .ml-mhead{padding-bottom:6px}
+        .ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .ml-sec{padding:8px 10px;gap:5px}
+        .ml-sec-title{font-size:.78rem}
+        .ml-pill{min-height:30px;font-size:.7rem;padding:3px 4px}
+        .ml-range{height:20px}
+        .ml-update-notes{max-height:70px}
+        .ml-ubtn{min-height:32px;font-size:.74rem}
+        .ml-mfoot{padding-top:6px}
       }
     `;
     const style = document.createElement('style');
@@ -167,65 +180,93 @@
       <div class="ml-modal" role="dialog" aria-modal="true" aria-labelledby="mlModalTitle">
         <div class="ml-mhead">
           <div>
-            <h3 id="mlModalTitle">Cài đặt & Cập nhật</h3>
-            <div class="ml-ver" id="mlCurrentVer">Phiên bản: v${FALLBACK_VERSION}</div>
+            <h3 id="mlModalTitle">Cài Đặt Hệ Thống & Cập Nhật</h3>
+            <div class="ml-ver" id="mlCurrentVer">Phiên bản: v${FALLBACK_VERSION} • Đồng bộ toàn app</div>
           </div>
           <button type="button" class="ml-close" id="mlCloseBtn" aria-label="Đóng">&times;</button>
         </div>
 
-        <div class="ml-sec">
-          <div class="ml-sec-title">
-            <span>Phóng to / Thu nhỏ màn hình</span>
-            <span id="mlZoomLabel">100%</span>
+        <div class="ml-grid">
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Phóng to / Thu nhỏ trang chủ</span>
+              <span id="mlZoomLabel">100%</span>
+            </div>
+            <input type="range" id="mlZoomRange" class="ml-range" min="75" max="130" step="5" value="100">
+            <div class="ml-pills">
+              <button type="button" class="ml-pill" data-zoom="85">Nhỏ 85%</button>
+              <button type="button" class="ml-pill" data-zoom="100">Vừa 100%</button>
+              <button type="button" class="ml-pill" data-zoom="112">Lớn 112%</button>
+              <button type="button" class="ml-pill" data-zoom="125">Rất lớn</button>
+            </div>
           </div>
-          <input type="range" id="mlZoomRange" class="ml-range" min="75" max="130" step="5" value="100">
-          <div class="ml-pills" id="mlZoomPresets">
-            <button type="button" class="ml-pill" data-zoom="85">Nhỏ 85%</button>
-            <button type="button" class="ml-pill" data-zoom="100">Vừa 100%</button>
-            <button type="button" class="ml-pill" data-zoom="112">Lớn 112%</button>
-            <button type="button" class="ml-pill" data-zoom="125">Rất lớn</button>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Độ phân giải đồ họa 2D / 3D</span>
+            </div>
+            <div class="ml-pills">
+              <button type="button" class="ml-pill" data-res="low">Thấp</button>
+              <button type="button" class="ml-pill" data-res="medium">Chuẩn</button>
+              <button type="button" class="ml-pill" data-res="high">Cao</button>
+              <button type="button" class="ml-pill" data-res="ultra">Cực nét</button>
+            </div>
+            <div class="ml-sec-sub">Áp dụng đồng bộ khi mở Đồ thị 2D & Hình học 3D.</div>
+          </div>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Kích cỡ giao diện 2D / 3D</span>
+            </div>
+            <div class="ml-pills-3">
+              <button type="button" class="ml-pill" data-uiscale="compact">Nhỏ gọn</button>
+              <button type="button" class="ml-pill" data-uiscale="standard">Vừa vặn</button>
+              <button type="button" class="ml-pill" data-uiscale="large">To rõ</button>
+            </div>
+          </div>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Chất lượng xuất ảnh (PNG)</span>
+            </div>
+            <div class="ml-pills-3">
+              <button type="button" class="ml-pill" data-exp="hd">HD 720p</button>
+              <button type="button" class="ml-pill" data-exp="fhd">Full HD</button>
+              <button type="button" class="ml-pill" data-exp="4k">2K / 4K</button>
+            </div>
+          </div>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Chế độ Camera 3D</span>
+            </div>
+            <div class="ml-pills-2">
+              <button type="button" class="ml-pill" data-cam="free">Camera Tự Do</button>
+              <button type="button" class="ml-pill" data-cam="focus">Tự Căn Giữa</button>
+            </div>
+          </div>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
+              <span>Cập nhật trong ứng dụng</span>
+              <span class="ml-ver" id="mlUpdateStatus">Chưa kiểm tra</span>
+            </div>
+            <div class="ml-update-notes" id="mlUpdateNotes" hidden></div>
+            <div class="ml-progress-wrap" id="mlProgressWrap" hidden>
+              <div class="ml-progress-bar" id="mlProgressBar"></div>
+            </div>
+            <div class="ml-sec-sub" id="mlProgressText" hidden></div>
+            <div class="ml-update-actions">
+              <button type="button" class="ml-ubtn ghost" id="mlCheckUpdateBtn">Kiểm tra bản mới</button>
+              <button type="button" class="ml-ubtn" id="mlInstallUpdateBtn" hidden>Cập nhật ngay</button>
+              <a class="ml-link" id="mlReleaseFallback" href="https://github.com/${GITHUB_REPO}/releases/latest" target="_blank" rel="noopener" hidden>Mở GitHub</a>
+            </div>
           </div>
         </div>
 
-        <div class="ml-sec">
-          <div class="ml-sec-title">
-            <span>Tỷ lệ giao diện 2D / 3D</span>
-          </div>
-          <div class="ml-pills-3" id="mlCanvasScale">
-            <button type="button" class="ml-pill" data-uiscale="compact">Nhỏ gọn</button>
-            <button type="button" class="ml-pill" data-uiscale="standard">Vừa vặn</button>
-            <button type="button" class="ml-pill" data-uiscale="large">To rõ</button>
-          </div>
-          <div class="ml-sec-sub">Áp dụng khi mở Đồ thị 2D & Hình học 3D.</div>
-        </div>
-
-        <div class="ml-sec">
-          <div class="ml-sec-title">
-            <span>Độ phân giải đồ họa 2D / 3D</span>
-          </div>
-          <div class="ml-pills" id="mlResPills">
-            <button type="button" class="ml-pill" data-res="low">Thấp</button>
-            <button type="button" class="ml-pill" data-res="medium">Chuẩn</button>
-            <button type="button" class="ml-pill" data-res="high">Cao</button>
-            <button type="button" class="ml-pill" data-res="ultra">Cực nét</button>
-          </div>
-        </div>
-
-        <div class="ml-sec ml-update-box">
-          <div class="ml-sec-title">
-            <span>Cập nhật trong ứng dụng</span>
-            <span class="ml-ver" id="mlUpdateStatus">Chưa kiểm tra</span>
-          </div>
-          <div class="ml-update-notes" id="mlUpdateNotes" hidden></div>
-          <div class="ml-progress-wrap" id="mlProgressWrap" hidden>
-            <div class="ml-progress-bar" id="mlProgressBar"></div>
-          </div>
-          <div class="ml-sec-sub" id="mlProgressText" hidden></div>
-          <div class="ml-update-actions">
-            <button type="button" class="ml-ubtn ghost" id="mlCheckUpdateBtn">Kiểm tra bản mới</button>
-            <button type="button" class="ml-ubtn" id="mlInstallUpdateBtn" hidden>Cập nhật ngay</button>
-            <a class="ml-link" id="mlReleaseFallback" href="https://github.com/${GITHUB_REPO}/releases/latest" target="_blank" rel="noopener" hidden>Mở GitHub</a>
-          </div>
+        <div class="ml-mfoot">
+          <button type="button" class="ml-reset" id="mlResetBtn">Khôi phục mặc định</button>
+          <button type="button" class="ml-ubtn" id="mlDoneBtn" style="flex:0 0 auto;min-width:92px">Xong</button>
         </div>
       </div>
     `;
@@ -260,20 +301,26 @@
       backdrop.querySelectorAll('[data-res]').forEach(b => {
         b.classList.toggle('active', b.dataset.res === s.resolution);
       });
+      backdrop.querySelectorAll('[data-exp]').forEach(b => {
+        b.classList.toggle('active', b.dataset.exp === s.exportQuality);
+      });
+      backdrop.querySelectorAll('[data-cam]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cam === (s.cameraMode || 'free'));
+      });
     }
 
-    function openModal() {
-      syncUI();
-      backdrop.hidden = false;
-    }
-
-    function closeModal() {
-      backdrop.hidden = true;
-    }
+    function openModal() { syncUI(); backdrop.hidden = false; }
+    function closeModal() { backdrop.hidden = true; }
 
     gearBtn.addEventListener('click', openModal);
     backdrop.querySelector('#mlCloseBtn').addEventListener('click', closeModal);
+    backdrop.querySelector('#mlDoneBtn').addEventListener('click', closeModal);
     backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+
+    backdrop.querySelector('#mlResetBtn').addEventListener('click', () => {
+      saveSettings({ ...DEFAULT_SETTINGS });
+      syncUI();
+    });
 
     zoomRange.addEventListener('input', () => {
       const s = getSettings();
@@ -282,36 +329,25 @@
       syncUI();
     });
 
-    backdrop.querySelectorAll('[data-zoom]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = getSettings();
-        s.homeZoom = parseInt(btn.dataset.zoom, 10) || 100;
-        saveSettings(s);
-        syncUI();
+    const bindGroup = (attr, key, parseFn) => {
+      backdrop.querySelectorAll(`[data-${attr}]`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = getSettings();
+          s[key] = parseFn ? parseFn(btn.dataset[attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase())]) : btn.getAttribute('data-' + attr);
+          saveSettings(s);
+          syncUI();
+        });
       });
-    });
-
-    backdrop.querySelectorAll('[data-uiscale]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = getSettings();
-        s.uiScale = btn.dataset.uiscale;
-        saveSettings(s);
-        syncUI();
-      });
-    });
-
-    backdrop.querySelectorAll('[data-res]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = getSettings();
-        s.resolution = btn.dataset.res;
-        saveSettings(s);
-        syncUI();
-      });
-    });
+    };
+    bindGroup('zoom', 'homeZoom', v => parseInt(v, 10) || 100);
+    bindGroup('uiscale', 'uiScale');
+    bindGroup('res', 'resolution');
+    bindGroup('exp', 'exportQuality');
+    bindGroup('cam', 'cameraMode');
 
     async function checkUpdate(silent) {
       const currentVer = await getCurrentVersion();
-      currentVerEl.textContent = 'Phiên bản: v' + currentVer.replace(/^v/i, '');
+      currentVerEl.textContent = 'Phiên bản: v' + currentVer.replace(/^v/i, '') + ' • Đồng bộ toàn app';
       if (!silent) {
         checkBtn.disabled = true;
         updateStatusEl.textContent = 'Đang kiểm tra...';
@@ -369,7 +405,6 @@
       const plugin = getUpdaterPlugin();
 
       if (!plugin || !plugin.downloadAndInstall) {
-        // Fallback cho trình duyệt web
         window.open(latestRelease.apkUrl, '_blank');
         return;
       }
@@ -382,9 +417,9 @@
           progressText.hidden = false;
           progressBar.style.width = pct + '%';
           if (info.total > 0) {
-            progressText.textContent = `Đang tải bản ${latestRelease.tag}: ${pct}% (${formatBytes(info.downloaded)} / ${formatBytes(info.total)})`;
+            progressText.textContent = `Đang tải ${latestRelease.tag}: ${pct}% (${formatBytes(info.downloaded)} / ${formatBytes(info.total)})`;
           } else {
-            progressText.textContent = `Đang tải bản ${latestRelease.tag}: ${formatBytes(info.downloaded)}`;
+            progressText.textContent = `Đang tải ${latestRelease.tag}: ${formatBytes(info.downloaded)}`;
           }
         });
       }
@@ -423,9 +458,12 @@
     checkBtn.addEventListener('click', () => checkUpdate(false));
     installBtn.addEventListener('click', startInAppInstall);
 
-    // Hiển thị phiên bản thật ngay khi mở app & tự kiểm tra ngầm
+    window.addEventListener('storage', e => {
+      if (e.key === SETTINGS_KEY) syncUI();
+    });
+
     getCurrentVersion().then(v => {
-      currentVerEl.textContent = 'Phiên bản: v' + v.replace(/^v/i, '');
+      currentVerEl.textContent = 'Phiên bản: v' + v.replace(/^v/i, '') + ' • Đồng bộ toàn app';
     });
     setTimeout(() => checkUpdate(true), 2500);
   }
