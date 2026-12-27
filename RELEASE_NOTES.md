@@ -1,5 +1,14 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.3 (Hỗ trợ màn hình dọc & Cập nhật mục Liên hệ)
+
+### 1. Hỗ trợ cả màn hình dọc (Portrait) & màn hình ngang (Landscape)
+- Gỡ giới hạn khóa xoay ngang (`sensorLandscape`) trong `AndroidManifest.xml`, chuyển sang `unspecified` để app tự động hiển thị mượt mà ở cả **màn hình dọc** và **màn hình ngang** theo cài đặt xoay của điện thoại.
+- Trang chủ **ASTRAL X** tự chuyển sang bố cục dọc với thanh điều hướng dưới và lưới 4 nút hành động **2×2** dễ bấm bằng một tay.
+
+### 2. Cập nhật mục Liên hệ (Contact) & Tác giả
+- Đồng bộ danh sách liên hệ trong app với đầy đủ nhóm phát triển **Math AI Lab** (`@CrisDevil222`, `@raidenbmei`, `@RuidevCODEX`) và link GitHub Repo.
+
 ## Phiên bản v1.0.9.2 (Tinh gọn tab Mục Tiêu & Cảnh báo riêng tư Lab)
 
 ### 1. Tinh gọn tab Mục Tiêu (Projects)

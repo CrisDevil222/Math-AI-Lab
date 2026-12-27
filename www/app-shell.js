@@ -5,7 +5,7 @@
 (() => {
   const SETTINGS_KEY = 'mathailab_app_settings';
   const GITHUB_REPO = 'CrisDevil222/Math-AI-Lab';
-  const FALLBACK_VERSION = '1.0.9.2';
+  const FALLBACK_VERSION = '1.0.9.3';
 
   const DEFAULT_SETTINGS = {
     resolution: 'high',   // 'low' | 'medium' | 'high' | 'ultra'
