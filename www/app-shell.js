@@ -12,8 +12,17 @@
     uiScale: 'compact',   // 'compact' | 'standard' | 'large' (cho 2D/3D)
     exportQuality: 'fhd', // 'hd' | 'fhd' | '4k'
     cameraMode: 'free',   // 'free' | 'focus'
-    homeZoom: 100         // 75 - 130 (%) phóng to/thu nhỏ trang chủ
+    homeZoom: 100,        // 75 - 130 (%) phóng to/thu nhỏ trang chủ
+    orientation: 'auto'   // 'auto' | 'landscape' | 'portrait'
   };
+
+  function applyOrientation(mode) {
+    const m = (mode === 'landscape' || mode === 'portrait') ? mode : 'auto';
+    const plugin = getUpdaterPlugin();
+    if (plugin && plugin.setOrientation) {
+      try { plugin.setOrientation({ mode: m }); } catch (e) {}
+    }
+  }
 
   function getSettings() {
     try {
@@ -84,8 +93,10 @@
     return FALLBACK_VERSION;
   }
 
-  // Apply zoom immediately before paint finishes
-  applyHomeZoom(getSettings().homeZoom);
+  // Apply zoom & orientation immediately
+  const _initSettings = getSettings();
+  applyHomeZoom(_initSettings.homeZoom);
+  applyOrientation(_initSettings.orientation);
 
   function injectStyles() {
     const css = `
@@ -248,6 +259,18 @@
 
           <div class="ml-sec">
             <div class="ml-sec-title">
+              <span>Hướng xoay màn hình</span>
+            </div>
+            <div class="ml-pills-3">
+              <button type="button" class="ml-pill" data-ori="auto">Tự động</button>
+              <button type="button" class="ml-pill" data-ori="landscape">Ngang</button>
+              <button type="button" class="ml-pill" data-ori="portrait">Dọc</button>
+            </div>
+            <div class="ml-sec-sub">💡 <b>Thông báo:</b> Nên chọn <b>Ngang</b> khi dùng Đồ thị 2D & Hình học 3D cho rộng; chọn <b>Dọc</b> khi đọc Tài liệu hoặc Lab Vật Lý.</div>
+          </div>
+
+          <div class="ml-sec">
+            <div class="ml-sec-title">
               <span>Cập nhật trong ứng dụng</span>
               <span class="ml-ver" id="mlUpdateStatus">Chưa kiểm tra</span>
             </div>
@@ -307,6 +330,9 @@
       backdrop.querySelectorAll('[data-cam]').forEach(b => {
         b.classList.toggle('active', b.dataset.cam === (s.cameraMode || 'free'));
       });
+      backdrop.querySelectorAll('[data-ori]').forEach(b => {
+        b.classList.toggle('active', b.dataset.ori === (s.orientation || 'auto'));
+      });
     }
 
     function openModal() { syncUI(); backdrop.hidden = false; }
@@ -319,6 +345,7 @@
 
     backdrop.querySelector('#mlResetBtn').addEventListener('click', () => {
       saveSettings({ ...DEFAULT_SETTINGS });
+      applyOrientation('auto');
       syncUI();
     });
 
@@ -344,6 +371,7 @@
     bindGroup('res', 'resolution');
     bindGroup('exp', 'exportQuality');
     bindGroup('cam', 'cameraMode');
+    bindGroup('ori', 'orientation', v => { applyOrientation(v); return v; });
 
     async function checkUpdate(silent) {
       const currentVer = await getCurrentVersion();

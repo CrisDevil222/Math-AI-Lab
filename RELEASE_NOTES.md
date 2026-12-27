@@ -4,6 +4,7 @@
 
 ### 1. Hỗ trợ cả màn hình dọc (Portrait) & màn hình ngang (Landscape)
 - Gỡ giới hạn khóa xoay ngang (`sensorLandscape`) trong `AndroidManifest.xml`, chuyển sang `unspecified` để app tự động hiển thị mượt mà ở cả **màn hình dọc** và **màn hình ngang** theo cài đặt xoay của điện thoại.
+- Bổ sung tùy chọn **Hướng xoay màn hình** (`Tự động` / `Ngang` / `Dọc`) đồng bộ trong cả 2 bảng cài đặt (`app-shell.js` & `settings.js`) kèm **thông báo gợi ý** nên dùng chế độ nào cho từng phân hệ.
 - Trang chủ **ASTRAL X** tự chuyển sang bố cục dọc với thanh điều hướng dưới và lưới 4 nút hành động **2×2** dễ bấm bằng một tay.
 
 ### 2. Cập nhật mục Liên hệ (Contact) & Tác giả

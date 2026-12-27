@@ -2,6 +2,7 @@ package com.mathailab.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -26,6 +27,29 @@ import java.net.URL;
 public class AppUpdaterPlugin extends Plugin {
 
     private static final int MAX_REDIRECTS = 5;
+
+    @PluginMethod
+    public void setOrientation(PluginCall call) {
+        String mode = call.getString("mode", "auto");
+        int orientation;
+        if ("landscape".equals(mode)) {
+            orientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+        } else if ("portrait".equals(mode)) {
+            orientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+        } else {
+            orientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+        }
+        try {
+            if (getActivity() != null) {
+                getActivity().runOnUiThread(() -> getActivity().setRequestedOrientation(orientation));
+            }
+            JSObject ret = new JSObject();
+            ret.put("mode", mode);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("Cannot set orientation: " + e.getMessage());
+        }
+    }
 
     @PluginMethod
     public void getAppVersion(PluginCall call) {

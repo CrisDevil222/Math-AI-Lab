@@ -10,8 +10,19 @@ const DEFAULT_SETTINGS = {
     uiScale: 'compact',     // 'compact' (1700), 'standard' (1450), 'large' (1150)
     exportQuality: 'fhd',   // 'hd' (1.0x), 'fhd' (1.8x), '4k' (2.8x)
     cameraMode: 'free',     // 'free' (Camera Tự Do - không tự lia cam), 'focus' (Tự động căn giữa hình)
-    homeZoom: 100           // 75 - 130 (%) phóng to/thu nhỏ trang chủ ASTRAL X
+    homeZoom: 100,          // 75 - 130 (%) phóng to/thu nhỏ trang chủ ASTRAL X
+    orientation: 'auto'     // 'auto' | 'landscape' | 'portrait'
 };
+
+function applyScreenOrientation(mode) {
+    const m = (mode === 'landscape' || mode === 'portrait') ? mode : 'auto';
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        const plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;
+        if (plugin && plugin.setOrientation) {
+            try { plugin.setOrientation({ mode: m }); } catch (e) {}
+        }
+    }
+}
 
 function getAppSettings() {
     try {
@@ -95,6 +106,9 @@ function applyAppSettings(settings) {
     if (typeof fitUI === 'function') {
         fitUI();
     }
+
+    // 5. Áp dụng hướng xoay màn hình (Android)
+    applyScreenOrientation(settings.orientation);
 }
 
 function showSettingsToast(msg) {
@@ -273,6 +287,31 @@ function openSettingsModal() {
                 </div>
             </div>
 
+            <!-- Mục 5: Hướng xoay màn hình -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-bold text-slate-300 flex items-center justify-between">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen-button text-sky-400"></i> Hướng Xoay Màn Hình</span>
+                    <span class="text-[10px] text-slate-400 font-normal">Ngang / Dọc / Tự động</span>
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-cfg-ori="auto" onclick="selectCfgOption('ori', 'auto')"
+                            class="cfg-btn py-2 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-700/60 transition-all text-xs font-bold">
+                        Tự Động
+                    </button>
+                    <button type="button" data-cfg-ori="landscape" onclick="selectCfgOption('ori', 'landscape')"
+                            class="cfg-btn py-2 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-700/60 transition-all text-xs font-bold">
+                        Ngang
+                    </button>
+                    <button type="button" data-cfg-ori="portrait" onclick="selectCfgOption('ori', 'portrait')"
+                            class="cfg-btn py-2 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-700/60 transition-all text-xs font-bold">
+                        Dọc
+                    </button>
+                </div>
+                <p class="text-[10px] text-amber-300/90 leading-snug bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+                    <i class="fa-solid fa-circle-info mr-1"></i><b>Thông báo:</b> Nên chọn <b>Ngang</b> khi dùng Đồ thị 2D & Hình học 3D để có không gian rộng hơn; chọn <b>Dọc</b> khi đọc Tài liệu hoặc Lab Vật Lý.
+                </p>
+            </div>
+
             <!-- Footer nút bấm -->
             <div class="flex items-center justify-between border-t border-slate-700/60 pt-3 mt-1">
                 <button type="button" onclick="resetToDefaultSettings()" class="text-xs text-slate-400 hover:text-rose-400 transition-colors flex items-center gap-1 font-semibold">
@@ -309,6 +348,7 @@ function selectCfgOption(type, val) {
     else if (type === 'scale') modal._tempSettings.uiScale = val;
     else if (type === 'exp') modal._tempSettings.exportQuality = val;
     else if (type === 'cam') modal._tempSettings.cameraMode = val;
+    else if (type === 'ori') modal._tempSettings.orientation = val;
     else if (type === 'homeZoom') modal._tempSettings.homeZoom = Math.max(75, Math.min(130, parseInt(val, 10) || 100));
 
     highlightSelectedOptions(modal._tempSettings);
@@ -349,6 +389,12 @@ function highlightSelectedOptions(s) {
         el.classList.toggle('border-emerald-400', sel);
         el.classList.toggle('bg-emerald-500/20', sel);
         el.classList.toggle('text-emerald-200', sel);
+    });
+    document.querySelectorAll('[data-cfg-ori]').forEach(el => {
+        const sel = el.dataset.cfgOri === (s.orientation || 'auto');
+        el.classList.toggle('border-sky-400', sel);
+        el.classList.toggle('bg-sky-500/20', sel);
+        el.classList.toggle('text-sky-200', sel);
     });
 }
 
