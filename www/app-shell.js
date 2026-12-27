@@ -5,7 +5,7 @@
 (() => {
   const SETTINGS_KEY = 'mathailab_app_settings';
   const GITHUB_REPO = 'CrisDevil222/Math-AI-Lab';
-  const FALLBACK_VERSION = '1.0.9.4';
+  const FALLBACK_VERSION = '1.0.9.5';
 
   const DEFAULT_SETTINGS = {
     resolution: 'high',   // 'low' | 'medium' | 'high' | 'ultra'
@@ -106,6 +106,14 @@
       .ml-gear-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
       .ml-update-dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:1.5px solid var(--bg);display:none}
       .ml-gear-btn.has-update .ml-update-dot{display:block}
+      .ml-bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--panel) 78%,transparent);color:var(--fg);cursor:pointer;flex:0 0 auto;touch-action:manipulation;transition:transform .15s,border-color .15s,background .15s}
+      .ml-bell-btn:hover{border-color:var(--fg)}
+      .ml-bell-btn:active{transform:scale(.94)}
+      .ml-bell-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .ml-bell-btn.has-update{border-color:#06b6d4;color:#22d3ee;background:rgba(6,182,212,.14);animation:mlBellPulse 2s ease-in-out infinite}
+      .ml-bell-badge{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;border:1.5px solid var(--bg);display:none}
+      .ml-bell-btn.has-update .ml-bell-badge{display:inline-block}
+      @keyframes mlBellPulse{0%,100%{box-shadow:0 0 0 0 rgba(6,182,212,.45)}50%{box-shadow:0 0 0 6px rgba(6,182,212,0)}}
       .ml-modal-backdrop{position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
       .ml-modal-backdrop[hidden]{display:none}
       .ml-modal{width:min(540px,100%);max-height:calc(100dvh - max(20px,env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)));overflow-y:auto;background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;font-family:inherit}
@@ -164,6 +172,20 @@
     const profileBtn = document.getElementById('profileBtn');
     if (!tools) return;
 
+    const bellBtn = document.createElement('button');
+    bellBtn.type = 'button';
+    bellBtn.id = 'mlUpdateBell';
+    bellBtn.className = 'ml-bell-btn';
+    bellBtn.setAttribute('aria-label', 'Thông báo cập nhật');
+    bellBtn.title = 'Thông báo cập nhật';
+    bellBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="ml-bell-badge" aria-hidden="true">1</span>
+    `;
+
     const gearBtn = document.createElement('button');
     gearBtn.type = 'button';
     gearBtn.id = 'mlSettingsBtn';
@@ -178,8 +200,10 @@
       <span class="ml-update-dot" aria-hidden="true"></span>
     `;
     if (profileBtn && profileBtn.parentElement === tools) {
+      tools.insertBefore(bellBtn, profileBtn);
       tools.insertBefore(gearBtn, profileBtn);
     } else {
+      tools.appendChild(bellBtn);
       tools.appendChild(gearBtn);
     }
 
@@ -338,6 +362,12 @@
     function openModal() { syncUI(); backdrop.hidden = false; }
     function closeModal() { backdrop.hidden = true; }
 
+    bellBtn.addEventListener('click', () => {
+      openModal();
+      const box = backdrop.querySelector('#mlUpdateStatus');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!latestRelease) checkUpdate(false);
+    });
     gearBtn.addEventListener('click', openModal);
     backdrop.querySelector('#mlCloseBtn').addEventListener('click', closeModal);
     backdrop.querySelector('#mlDoneBtn').addEventListener('click', closeModal);
@@ -400,6 +430,8 @@
             body: data.body || 'Có bản cập nhật mới.'
           };
           gearBtn.classList.add('has-update');
+          bellBtn.classList.add('has-update');
+          bellBtn.title = `Có bản cập nhật mới: ${tag}`;
           updateStatusEl.textContent = `Có bản mới: ${tag}`;
           updateNotesEl.innerHTML = formatNotes(latestRelease.body);
           updateNotesEl.hidden = false;
@@ -412,6 +444,8 @@
         } else {
           latestRelease = null;
           gearBtn.classList.remove('has-update');
+          bellBtn.classList.remove('has-update');
+          bellBtn.title = 'Thông báo cập nhật (Đã mới nhất)';
           updateStatusEl.textContent = 'Đã là bản mới nhất';
           updateNotesEl.hidden = true;
           installBtn.hidden = true;

@@ -19,7 +19,7 @@ function applyScreenOrientation(mode) {
     if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
         const plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdater;
         if (plugin && plugin.setOrientation) {
-            try { plugin.setOrientation({ mode: m }); } catch (e) {}
+            try { plugin.setOrientation({ mode: m }); } catch (e) { }
         }
     }
 }
@@ -423,7 +423,7 @@ window.addEventListener('storage', (e) => {
     if (e.key === MATH_SETTINGS_KEY && e.newValue) {
         try {
             applyAppSettings(JSON.parse(e.newValue));
-        } catch (err) {}
+        } catch (err) { }
     }
 });
 

@@ -1,5 +1,10 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.5 (Gỡ thời gian chờ TOP SECRET & Thêm biểu tượng thông báo cập nhật)
+
+- **Gỡ thời gian chờ 5 phút & dòng cảnh báo** trong màn điều khoản khu vực **TOP SECRET** (chỉ cần tích đồng ý là bấm **Tiếp tục** được ngay), đồng thời căn lại khoảng đệm an toàn cho nút **✕ Thoát**.
+- **Thêm biểu tượng chuông thông báo cập nhật** ngay cạnh nút **Cài đặt ⚙️** trên thanh topbar: tự phát sáng + hiện huy hiệu đỏ `1` khi có phiên bản mới trên GitHub; bấm vào sẽ mở thẳng mục cập nhật trong app.
+
 ## Phiên bản v1.0.9.4 (Tùy chọn xoay màn hình Ngang/Dọc/Tự động & Thông báo gợi ý)
 
 - Bổ sung tùy chọn **Hướng xoay màn hình** (`Tự động` / `Ngang` / `Dọc`) đồng bộ trong cả 2 bảng cài đặt (`app-shell.js` & `settings.js`), điều khiển trực tiếp qua native Android (`AppUpdaterPlugin.java`).

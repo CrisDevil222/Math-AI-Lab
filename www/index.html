@@ -720,7 +720,7 @@ mark.hl-b{background:rgba(64,156,255,.34)}
 #nk[hidden],#nk [hidden]{display:none!important}
 #nk button{font:inherit;cursor:pointer}
 body.nk-lock{overflow:hidden}
-.nk-x{position:absolute;top:10px;right:10px;z-index:8;background:#000c;color:#fff;border:1px solid #fff6;border-radius:8px;padding:7px 14px}
+.nk-x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));z-index:8;background:#000c;color:#fff;border:1px solid #fff6;border-radius:8px;padding:7px 14px}
 .nk-scr{position:absolute;inset:0}
 .nk-door{position:absolute;top:0;bottom:0;width:50.4%;background-size:cover;transition:transform 2s cubic-bezier(.7,0,.3,1)}
 .nk-door.l{left:0;background-position:right center}
@@ -5304,8 +5304,8 @@ route();
       bomb: uri(300,120,'0 0 300 120',bomb)
     };
   })();
-  const WAIT = 300;                       // giây đọc điều khoản
-  const SCOLD = 'thôi bạn dừng có mà xamlol bạn đọc xong thế đéo nào bản điều khoản 1200 dòng chỉ trong một giây quay lại đọc đi 5 phút sau mở khoá nút tiếp tục';
+  const WAIT = 0;                         // mở khóa ngay khi đồng ý điều khoản
+  const SCOLD = '';
   const log = (e,d) => { try { window.X10Log && window.X10Log(e,d); } catch(_){} };
 
   const enter = document.createElement('button');
@@ -5388,25 +5388,20 @@ route();
   const left = () => Math.max(0, Math.ceil(WAIT - read));
   const mmss = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function paintGate(){
-    const s = left();
-    $('nkGo').textContent = s ? 'Tiếp tục 🔒 '+mmss(s) : 'Tiếp tục';
-    $('nkGo').disabled = !!s || !$('nkAgree').checked;
-    if (!s) $('nkScold').hidden = true;
+    $('nkGo').textContent = 'Tiếp tục';
+    $('nkGo').disabled = !$('nkAgree').checked;
+    $('nkScold').hidden = true;
   }
   function tick(){
-    const now = Date.now();
-    if (!document.hidden) read = Math.min(WAIT, read + Math.min(now-last,1500)/1000);
-    last = now;
-    try { sessionStorage.setItem('x10-nk-read', read.toFixed(1)); } catch(_){}
     paintGate();
   }
   const stopTick = () => { clearInterval(timer); timer = 0; };
-  $('nkAgree').addEventListener('change', e => {
-    if (e.target.checked && left()){ e.target.checked = false; $('nkScold').textContent = SCOLD; $('nkScold').hidden = false; log('nk_early',{left:left()}); }
+  $('nkAgree').addEventListener('change', () => {
+    $('nkScold').hidden = true;
     paintGate();
   });
   $('nkGo').addEventListener('click', () => {
-    if (left() || !$('nkAgree').checked) return;
+    if (!$('nkAgree').checked) return;
     passed = true; stopTick(); log('nk_accept',{});
     nk.classList.add('uioff'); openDoors();
   });
