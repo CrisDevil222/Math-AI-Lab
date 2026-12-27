@@ -55,7 +55,7 @@
 Truy cập trang [Releases Mới Nhất](../../releases/latest) để tải về gói cài đặt phù hợp với thiết bị của bạn:
 
 ### 🤖 Cho điện thoại Android (`.apk`)
-1. Tải về file `MathAILab-v1.0.9.3.apk`.
+1. Tải về file `MathAILab-v1.0.9.4.apk`.
 2. Mở file APK trên điện thoại và chọn **Cài đặt**.
 3. *(Nếu có cảnh báo bảo mật: Bật tùy chọn **Cho phép cài đặt ứng dụng từ nguồn không xác định**).*
 

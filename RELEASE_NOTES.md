@@ -1,5 +1,10 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.4 (Tùy chọn xoay màn hình Ngang/Dọc/Tự động & Thông báo gợi ý)
+
+- Bổ sung tùy chọn **Hướng xoay màn hình** (`Tự động` / `Ngang` / `Dọc`) đồng bộ trong cả 2 bảng cài đặt (`app-shell.js` & `settings.js`), điều khiển trực tiếp qua native Android (`AppUpdaterPlugin.java`).
+- Bổ sung **thông báo gợi ý** nên chọn chế độ **Ngang** khi dùng Đồ thị 2D & Hình học 3D, và **Dọc** khi đọc Tài liệu hoặc Lab Vật Lý.
+
 ## Phiên bản v1.0.9.3 (Hỗ trợ màn hình dọc & Cập nhật mục Liên hệ)
 
 ### 1. Hỗ trợ cả màn hình dọc (Portrait) & màn hình ngang (Landscape)
