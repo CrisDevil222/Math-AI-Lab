@@ -130,9 +130,24 @@ Dự án **Math AI Lab** được khởi xướng, thiết kế và phát triể
 
 - **Nguyễn Vĩnh Thiên** ([@raidenbmei](https://github.com/raidenbmei))
   - *Ý tưởng thiết kế & Phát triển nhân thuật toán lõi Hình học Không gian 3D, Khảo sát Giải tích Đồ thị 2D, Tích hợp Trợ lý Trí tuệ Nhân tạo Groq AI*.
-  
+
+- **Phan Khánh Thông** ([@RuidevCODEX](https://github.com/RuidevCODEX))
+  - *Ý tưởng thiết kế & Phát triển Lab Vật Lý, Mô phỏng thí nghiệm vật lý từ 10 đến 12, sử dụng Claude AI*.
+
 - **Phạm Hoàng Sơn** ([@CrisDevil222](https://github.com/CrisDevil222))
   - *Kiến trúc & Tối ưu hóa nền tảng Ứng dụng Di động (Android APK / Capacitor), Hệ thống Cài đặt đa màn hình, Tự động hóa CI/CD, Đóng gói & Phát hành bản phát hành chính thức*.
+
+---
+
+## 📬 Liên hệ (Contact)
+
+Mọi ý kiến đóng góp, báo lỗi hoặc đề xuất tính năng mới, vui lòng liên hệ nhóm phát triển qua:
+
+- **GitHub Issues (Báo lỗi / Đề xuất)**: [Math-AI-Lab/issues](https://github.com/CrisDevil222/Math-AI-Lab/issues)
+- **GitHub Repos & Nhóm phát triển**:
+  - **Phạm Hoàng Sơn** (Phát hành & Mobile): [@CrisDevil222](https://github.com/CrisDevil222)
+  - **Nguyễn Vĩnh Thiên** (Toán 2D/3D & AI): [@raidenbmei](https://github.com/raidenbmei)
+  - **Phan Khánh Thông** (Lab Vật Lý 10–12): [@RuidevCODEX](https://github.com/RuidevCODEX) • `khanhthongphan388@gmail.com`
 
 ---
 
