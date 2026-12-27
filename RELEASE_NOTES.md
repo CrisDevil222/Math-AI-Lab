@@ -1,5 +1,14 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.2 (Tinh gọn tab Mục Tiêu & Cảnh báo riêng tư Lab)
+
+### 1. Tinh gọn tab Mục Tiêu (Projects)
+- Gỡ bỏ mục **Bảng xếp hạng bạn bè** và mục **Dự án** để giao diện tập trung hơn vào thời gian học, chuỗi ngày liên tiếp và nhiệm vụ hôm nay.
+
+### 2. Chế độ riêng tư cho "Vật lý trong thực tế" (Lab)
+- Đổi nhãn nút sang **🔒 Vật lý trong thực tế**.
+- Hiển thị hộp thoại cảnh báo **Nội dung riêng tư (Private)** trước khi mở (nút **Quay lại** / **Tôi hiểu, tiếp tục**), hỗ trợ vùng an toàn tai thỏ trên điện thoại.
+
 ## Phiên bản v1.0.9.1 (Đồng bộ cài đặt & Tinh chỉnh tỉ lệ tai thỏ)
 
 ### 1. Đồng bộ toàn bộ 2 bảng cài đặt (`app-shell.js` & `settings.js`)
