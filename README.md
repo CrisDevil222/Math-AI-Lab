@@ -124,9 +124,38 @@ mathailab-mobile/
 
 ---
 
-## 👥 Tác giả & Phát triển Dự án (Authors & Contributors)
+## 👥 Tác giả & Người đóng góp (Contributors)
 
 Dự án **Math AI Lab** được khởi xướng, thiết kế và phát triển bởi:
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/CrisDevil222">
+        <img src="https://avatars.githubusercontent.com/u/196066229?v=4&s=100" width="96" height="96" alt="CrisDevil222" style="border-radius:50%;"/><br/>
+        <b>Phạm Hoàng Sơn</b><br/>
+        <sub>@CrisDevil222</sub>
+      </a><br/>
+      <sub>Mobile App (Android / Capacitor) · Cài đặt · CI/CD · Phát hành</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/raidenbmei">
+        <img src="https://avatars.githubusercontent.com/u/225247166?v=4&s=100" width="96" height="96" alt="raidenbmei" style="border-radius:50%;"/><br/>
+        <b>Nguyễn Vĩnh Thiên</b><br/>
+        <sub>@raidenbmei</sub>
+      </a><br/>
+      <sub>Hình học 3D · Đồ thị 2D · AI Groq</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/RuidevCODEX">
+        <img src="https://avatars.githubusercontent.com/u/265225560?v=4&s=100" width="96" height="96" alt="RuidevCODEX" style="border-radius:50%;"/><br/>
+        <b>Phan Khánh Thông</b><br/>
+        <sub>@RuidevCODEX</sub>
+      </a><br/>
+      <sub>Lab Vật Lý 10–12 · Mô phỏng thí nghiệm · Claude AI</sub>
+    </td>
+  </tr>
+</table>
 
 - **Nguyễn Vĩnh Thiên** ([@raidenbmei](https://github.com/raidenbmei))
   - *Ý tưởng thiết kế & Phát triển nhân thuật toán lõi Hình học Không gian 3D, Khảo sát Giải tích Đồ thị 2D, Tích hợp Trợ lý Trí tuệ Nhân tạo Groq AI*.
