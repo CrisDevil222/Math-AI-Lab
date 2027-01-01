@@ -28,7 +28,7 @@
 
 ## 📲 Cài đặt
 
-- **Android (`.apk`)**: Tải bản mới nhất tại [Releases](https://github.com/CrisDevil222/Math-AI-Lab/releases/latest) (`MathAILab-v1.0.9.5.apk`). Từ bản `v1.0.9` trở đi có thể cập nhật trực tiếp trong app.
+- **Android (`.apk`)**: Tải bản mới nhất tại [Releases](https://github.com/CrisDevil222/Math-AI-Lab/releases/latest) (`MathAILab-v1.0.9.6.apk`). Từ bản `v1.0.9` trở đi có thể cập nhật trực tiếp trong app.
 - **Web / Windows**: Mở trực tiếp file `www/index.html` trên trình duyệt.
 
 ---

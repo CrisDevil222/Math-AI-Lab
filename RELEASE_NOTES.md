@@ -1,5 +1,10 @@
 # Math AI Lab - Ghi chú phát hành
 
+## Phiên bản v1.0.9.6 (Bỏ cảnh báo riêng tư Vật lý trong thực tế & Rút gọn README)
+
+- Gỡ biểu tượng `🔒` và hộp thoại cảnh báo riêng tư ở mục **Vật lý trong thực tế** trong tab **Lab** (bấm vào mở trực tiếp).
+- Rút gọn `README.md` ngắn gọn, tập trung vào các tính năng chính của ứng dụng.
+
 ## Phiên bản v1.0.9.5 (Gỡ thời gian chờ TOP SECRET & Thêm biểu tượng thông báo cập nhật)
 
 - **Gỡ thời gian chờ 5 phút & dòng cảnh báo** trong màn điều khoản khu vực **TOP SECRET** (chỉ cần tích đồng ý là bấm **Tiếp tục** được ngay), đồng thời căn lại khoảng đệm an toàn cho nút **✕ Thoát**.
