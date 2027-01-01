@@ -1391,7 +1391,7 @@ div.nk-leaf:not(:has(.nk-face)){overflow:hidden;z-index:5}
       <div class="lab-pane" id="paneSim">
         <div class="chips lab-sub" id="phyMode" role="group" aria-label="Chọn chế độ vật lý">
           <button class="chip" type="button" data-pm="sim" aria-pressed="true">Mô phỏng</button>
-          <button class="chip" type="button" data-pm="real" aria-pressed="false">🔒 Vật lý trong thực tế</button>
+          <button class="chip" type="button" data-pm="real" aria-pressed="false">Vật lý trong thực tế</button>
         </div>
         <div id="simBox">
         <div class="chips lab-sub" id="simGrades" role="group" aria-label="Chọn khối lớp"></div>
@@ -4959,46 +4959,13 @@ route();
     buildCalc();
   }
 
-  /* chuyển giữa "Mô phỏng" và "Vật lý trong thực tế" (có cảnh báo riêng tư) */
-  let realAccepted = false;
-  function showRealPrivateWarning(onAccept){
-    let ov = document.getElementById('realPrivModal');
-    if (ov) ov.remove();
-    ov = document.createElement('div');
-    ov.id = 'realPrivModal';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:10030;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));';
-    ov.innerHTML = '<div role="dialog" aria-modal="true" style="width:min(440px,100%);background:var(--bg);color:var(--fg);border:1px solid var(--line-strong);border-radius:16px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px;">'
-      + '<div style="display:flex;align-items:center;gap:10px;">'
-      + '<span style="font-size:1.35rem;line-height:1;">🔒</span>'
-      + '<div><h4 style="margin:0;font-size:1rem;font-weight:700;">Nội dung riêng tư (Private)</h4>'
-      + '<div style="font-size:.74rem;color:var(--muted);">Vật lý trong thực tế</div></div></div>'
-      + '<p style="margin:0;font-size:.86rem;line-height:1.5;color:var(--muted);">Mục này được đặt ở chế độ riêng tư vì có chứa một số ngôn từ và nội dung thử nghiệm không dành cho tất cả người xem. Bạn có chắc chắn muốn tiếp tục truy cập không?</p>'
-      + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">'
-      + '<button type="button" id="realPrivCancel" style="min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);font-size:.84rem;font-weight:600;cursor:pointer;">Quay lại</button>'
-      + '<button type="button" id="realPrivOk" style="min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #f59e0b;background:#f59e0b;color:#111;font-size:.84rem;font-weight:700;cursor:pointer;">Tôi hiểu, tiếp tục</button>'
-      + '</div></div>';
-    document.body.appendChild(ov);
-    ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
-    ov.querySelector('#realPrivCancel').addEventListener('click', () => ov.remove());
-    ov.querySelector('#realPrivOk').addEventListener('click', () => {
-      realAccepted = true;
-      ov.remove();
-      onAccept();
-    });
-  }
+  /* chuyển giữa "Mô phỏng" và "Vật lý trong thực tế" */
   const modes = document.querySelectorAll('[data-pm]');
-  function switchLabMode(b){
+  modes.forEach(b => b.addEventListener('click', () => {
     const real = b.dataset.pm === 'real';
     simBox.hidden = real; box.hidden = !real;
     modes.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     if (real && !elMain.innerHTML) show(cur.id);
-  }
-  modes.forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.pm === 'real' && !realAccepted){
-      showRealPrivateWarning(() => switchLabMode(b));
-      return;
-    }
-    switchLabMode(b);
   }));
   show(cur.id);
 })();
